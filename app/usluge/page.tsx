@@ -1,17 +1,18 @@
 import type { Metadata } from "next";
-import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import CtaBand from "@/components/CtaBand";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
+import Kontakt from "@/components/Kontakt";
 import Navbar from "@/components/Navbar";
-import Photo, { zoom } from "@/components/Photo";
+import ServiceCards from "@/components/ServiceCards";
 import { siteUrl } from "@/constants";
-import { serviceHref, services } from "@/constants/services";
+import { serviceHref, services, servicesHub } from "@/constants/services";
+import { photoCounts } from "@/lib/gallery";
 import { RevealText } from "@/components/Reveal";
 
-const title = "Usluge: restauracija, teraco i epoxy podovi | Bajica";
+const title = "Usluge: restauracija, građevinski radovi, podovi | Bajica";
 const description =
-  "Restauracija fasada i spomenika kulture, teraco, mermerni i epoxy podovi, sanacija industrijskih objekata. Smederevo i cela Srbija.";
+  "Restauracija kulturnog nasleđa, građevinski radovi za industrijske i poslovne prostore, epoksidni i mikrocementni podovi. Smederevo.";
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -20,66 +21,72 @@ export const metadata: Metadata = {
   openGraph: { type: "website", url: "/usluge", title, description, siteName: "Bajica Smederevo", locale: "sr_RS" },
 };
 
-// The services hub: one large linked card a service, its photograph, its name, its line, what it covers
-const Usluge = () => (
-  <>
-    <JsonLd
-      data={{
-        "@context": "https://schema.org",
-        "@type": "ItemList",
-        itemListElement: services.map((s, i) => ({ "@type": "ListItem", position: i + 1, name: s.title, url: `${siteUrl}${serviceHref(s)}` })),
-      }}
-    />
-    <Navbar base="/" page="usluge" />
-    <main id="top" className="pt-nav">
-      <section className="section" aria-labelledby="usluge-h">
-        <div className="wrap">
-          <div className="section-head">
-            <p className="label">Usluge</p>
-            <h1 id="usluge-h" className="text-h2 lg:text-[clamp(48px,3.5vw+10px,64px)]"><RevealText text="Šta radimo" onLoad /></h1>
-            <p>
-              Radimo restauraciju fasada i spomenika kulture, teraco, mermerne i epoxy podove i sanacije industrijskih objekata, u Smederevu i
-              širom Srbije. Izaberite uslugu da vidite šta obuhvata i fotografije sa naših gradilišta.
-            </p>
+// The services hub: the firm's general text on the left, the kinds of work it names on the right, then the
+// three service folders, each opening its page with the description and the photographs
+const Usluge = async () => {
+  const counts = await photoCounts(services.map((s) => s.gallery));
+  return (
+    <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "ItemList",
+              itemListElement: services.map((s, i) => ({ "@type": "ListItem", position: i + 1, name: s.title, url: `${siteUrl}${serviceHref(s)}` })),
+            },
+            {
+              "@type": "BreadcrumbList",
+              itemListElement: [
+                { "@type": "ListItem", position: 1, name: "Početna", item: `${siteUrl}/` },
+                { "@type": "ListItem", position: 2, name: "Usluge", item: `${siteUrl}/usluge` },
+              ],
+            },
+          ],
+        }}
+      />
+      <Navbar base="/" page="usluge" />
+      <main id="top" className="pt-nav">
+        <section className="section" aria-labelledby="usluge-h">
+          <div className="wrap grid-12">
+            <div className="col-span-12 lg:col-span-7">
+              <h1 id="usluge-h" className="mb-6 lg:mb-8">
+                <RevealText text={servicesHub.title} onLoad />
+              </h1>
+              <div className="grid max-w-[64ch] gap-5">
+                <p className="text-lead">{servicesHub.paragraphs[0]}</p>
+                {servicesHub.paragraphs.slice(1).map((p) => (
+                  <p key={p.slice(0, 24)} className="text-charcoal-600">{p}</p>
+                ))}
+              </div>
+            </div>
+            <aside className="col-span-12 mt-6 bg-stone-100 p-6 lg:col-span-4 lg:col-start-9 lg:mt-0 lg:self-start lg:p-8" aria-labelledby="radimo-h">
+              <h2 id="radimo-h" className="mb-5 text-h3">{servicesHub.listTitle}</h2>
+              <ul className="squares grid gap-3">
+                {servicesHub.list.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </aside>
           </div>
-          <div className="grid-12 gap-y-12">
-            {services.map((s) => (
-              <article
-                key={s.slug}
-                className="group relative col-span-12 grid content-start gap-5 transition-transform ease-out hover:-translate-y-0.5 sm:col-span-6"
-              >
-                <div className="relative aspect-[3/2] overflow-hidden bg-stone-100">
-                  <Photo photo={s.hero} sizes="(max-width: 639px) 100vw, 640px" quality={85} className={zoom} />
-                </div>
-                <div className="flex items-start justify-between gap-6">
-                  <div className="grid gap-2">
-                    <h2 className="text-h3">
-                      <a className="card-link" href={serviceHref(s)}>
-                        {s.title}
-                      </a>
-                    </h2>
-                    <p className="max-w-[52ch] text-charcoal-600">{s.lead}</p>
-                    <ul className="mt-2 flex flex-wrap gap-2">
-                      {s.scope.slice(0, 3).map((item) => (
-                        <li key={item.name} className="border border-charcoal/15 px-2.5 py-1 text-small">
-                          {item.name}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                  <span className="grid size-12 flex-none place-items-center bg-green-500 text-charcoal transition-colors group-hover:bg-green-550">
-                    <ArrowUpRight size={22} className="transition-transform ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
-                  </span>
-                </div>
-              </article>
-            ))}
+        </section>
+
+        <section className="section pt-0 sm:pt-0 lg:pt-0" aria-labelledby="folderi-h">
+          <div className="wrap border-t border-charcoal/15 pt-12 lg:pt-16">
+            <div className="section-head">
+              <h2 id="folderi-h"><RevealText text="Tri oblasti rada" /></h2>
+              <p>Izaberite uslugu da vidite šta obuhvata, gde je primenjujemo i fotografije sa naših gradilišta.</p>
+            </div>
+            <ServiceCards items={services} counts={counts} />
           </div>
-        </div>
-      </section>
-      <CtaBand href="/#upit" />
-    </main>
-    <Footer base="/" close={false} />
-  </>
-);
+        </section>
+
+        <CtaBand line="Niste sigurni koja usluga vam treba? Opišite nam objekat." />
+        <Kontakt />
+      </main>
+      <Footer base="/" />
+    </>
+  );
+};
 
 export default Usluge;

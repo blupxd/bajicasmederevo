@@ -2,7 +2,7 @@ import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import { mainAction } from "@/constants";
 import { RevealText } from "./Reveal";
 
-// The call to action as its own band, edge to edge in the logo green: the whole top row is one link set
+// The call to action as its own band (it leads to the page's contact section), edge to edge in the logo green: the whole top row is one link set
 // large, its arrow in a charcoal square that slides on hover
 const CtaBand = ({ href = mainAction.href, line = "Imate objekat koji treba obnoviti?" }: { href?: string; line?: string }) => (
   <section className="bg-green-500 text-charcoal" aria-label="Zatražite ponudu">

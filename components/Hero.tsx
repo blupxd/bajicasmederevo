@@ -1,87 +1,59 @@
-import { Phone } from "@phosphor-icons/react/dist/ssr";
-import { hero, heroAction, mainAction, phones } from "@/constants";
+import { hero, heroAction, mainAction } from "@/constants";
 import Arrow from "./Arrow";
-import Photo from "./Photo";
+import HeroPhoto from "./HeroPhoto";
 import { Reveal, RevealText } from "./Reveal";
 
-// The first screen: the client's photograph edge to edge under the bar, the firm's name and slogan in
-// warm white on its lower left. Three layers keep the words readable on any photograph without a hard
-// band: a light charcoal veil, a fade up from the foot, and (from 640) a fade in from the left edge.
-// On a phone the words stay short (one sentence, one row of actions) so the photograph shows above
-// them, and the facts move to a strip under the hero.
+const [history, future] = hero.photos;
+
+// The first screen. The slogan is the picture: two large lines across the whole width, the first from the left
+// edge, the second out to the right one, each above its own half of the firm's work (the fortress tower under
+// the first, a new epoxy floor under the second). The words and the two actions sit beside the tower.
+// Under 1024 the lines stack on the left, the words follow, then the tower alone.
 const Hero = () => (
-  <>
-    <section
-      className="relative mt-nav flex h-[calc(100vh-var(--nav))] min-h-[460px] max-h-[1000px] supports-[height:100dvh]:h-[calc(100dvh-var(--nav))] items-end overflow-hidden bg-charcoal text-stone-50 sm:min-h-[600px]"
-      aria-labelledby="hero-h"
-    >
-      <Photo photo={hero.photo} sizes="100vw" priority quality={85} />
-      <div className="absolute inset-0 bg-charcoal/20 sm:bg-charcoal/30" aria-hidden="true" />
-      <div
-        className="absolute inset-x-0 bottom-0 h-3/4 bg-gradient-to-t from-charcoal via-charcoal/60 to-charcoal/0 sm:inset-y-0 sm:h-full sm:from-charcoal/95 sm:via-charcoal/45"
-        aria-hidden="true"
-      />
-      <div
-        className="absolute inset-y-0 left-0 hidden w-3/4 bg-gradient-to-r from-charcoal/55 via-charcoal/20 to-charcoal/0 sm:block"
-        aria-hidden="true"
-      />
-
-      <div className="wrap relative pb-6 sm:pb-14 lg:pb-16">
-        <h1 id="hero-h">
-          <Reveal as="span" onLoad className="mb-3 flex items-center gap-2.5 text-label font-medium uppercase tracking-[0.06em] text-stone-50/85 sm:mb-5 sm:tracking-[0.14em] sm:gap-3 sm:text-small lg:mb-6">
-            <span className="size-2.5 flex-none bg-green-500 sm:size-3" aria-hidden="true" />
-            {hero.eyebrow}
-          </Reveal>{" "}
-          <span className="block max-w-[16ch] text-[clamp(34px,5.2vw+14px,92px)] leading-[1.02] tracking-[-0.045em]">
-            <RevealText text={hero.title} onLoad delay={0.1} stagger={0.07} />
+  <section className="mt-nav pt-8 sm:pt-12 lg:pt-10" aria-labelledby="hero-h">
+    <div className="wrap">
+      <h1 id="hero-h" className="text-[clamp(34px,9.6vw,64px)] lg:text-[clamp(64px,8vw,120px)]">
+        <span className="sr-only">{hero.name}: </span>
+        {hero.titleLines.map((line, i) => (
+          <span key={line} className={`block ${i ? "lg:text-right" : ""}`}>
+            <RevealText text={line} onLoad delay={i * 0.14} stagger={0.07} />{" "}
           </span>
-        </h1>
-        <div className="mt-4 grid gap-8 sm:mt-6 lg:mt-8 lg:grid-cols-12 lg:items-end lg:gap-x-gutter">
-          <Reveal onLoad delay={0.45} className="lg:col-span-6">
-            <p className="max-w-[56ch] text-body text-stone-50/90 sm:text-lead">
-              {hero.lead} <span className="max-sm:hidden">{hero.leadMore}</span>
-            </p>
-            <div className="mt-5 flex items-center gap-3 sm:mt-6 lg:mt-8">
-              <a className="btn btn-primary group flex-1 sm:flex-none" href={mainAction.href}>
-                {heroAction}
-                <Arrow />
-              </a>
-              <a className="btn btn-text decoration-stone-50/40 hover:decoration-current max-sm:hidden" href="/usluge">
-                Pogledajte usluge
-              </a>
-              <a
-                className="grid size-12 flex-none place-items-center border border-stone-50/40 transition-colors hover:border-stone-50 active:scale-95 sm:hidden"
-                href={phones[0].href}
-              >
-                <Phone size={22} aria-hidden="true" />
-                <span className="sr-only">Pozovite nas telefonom</span>
-              </a>
-            </div>
-          </Reveal>
-          <Reveal onLoad delay={0.6} className="hidden lg:col-span-5 lg:col-start-8 sm:block">
-            <dl className="grid grid-cols-3 border-t border-stone-50/25 pt-4">
-              {hero.facts.map((f) => (
-                <div key={f.label} className="grid content-start gap-1">
-                  <dt className="text-small text-stone-50/70">{f.label}</dt>
-                  <dd className="text-lead font-medium">{f.value}</dd>
-                </div>
-              ))}
-            </dl>
-          </Reveal>
-        </div>
-      </div>
-    </section>
+        ))}
+      </h1>
 
-    {/* the facts on a phone: a charcoal strip right under the photograph */}
-    <dl className="grid grid-cols-3 gap-x-3 bg-charcoal px-gut pb-6 pt-1 text-stone-50 sm:hidden">
-      {hero.facts.map((f) => (
-        <div key={f.label} className="grid content-start gap-0.5 border-t border-stone-50/20 pt-3">
-          <dt className="text-label text-stone-50/65">{f.label}</dt>
-          <dd className="font-medium">{f.value}</dd>
-        </div>
-      ))}
-    </dl>
-  </>
+      <div className="grid-12 mt-5 gap-y-8 sm:mt-7 lg:mt-8">
+        <Reveal onLoad delay={0.4} className="col-span-12 flex flex-col lg:col-span-5 lg:col-start-8 lg:row-start-1">
+          <p className="max-w-[56ch] text-lead">{hero.lead}</p>
+          <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 lg:mt-7">
+            <a className="btn btn-primary group max-sm:w-full" href={mainAction.href}>
+              {heroAction}
+              <Arrow />
+            </a>
+            <a className="btn btn-text max-sm:w-full" href={hero.more.href}>
+              {hero.more.label}
+            </a>
+          </div>
+          <HeroPhoto
+            photo={future.photo}
+            caption={future.caption}
+            sizes="(min-width: 1024px) 40vw, 1px"
+            delay={450}
+            className="mt-10 hidden aspect-[16/9] lg:block"
+          />
+        </Reveal>
+        <HeroPhoto
+          photo={history.photo}
+          caption={history.caption}
+          sizes="(max-width: 1023px) 100vw, 56vw"
+          priority
+          bleed
+          delay={250}
+          imgClassName="object-[50%_30%] lg:object-[50%_22%]"
+          className="col-span-12 aspect-[4/3] sm:aspect-[16/9] lg:col-span-7 lg:col-start-1 lg:row-start-1 lg:aspect-auto lg:min-h-[480px]"
+        />
+      </div>
+    </div>
+  </section>
 );
 
 export default Hero;

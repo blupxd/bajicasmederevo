@@ -5,7 +5,7 @@ import { RevealText } from "./Reveal";
 
 // The home page's questions: the heading on 4 columns, the answers on 7, and the same questions as FAQPage data
 const HomeFaq = () => (
-  <section className="section" id="pitanja" aria-labelledby="pitanja-h">
+  <section className="section scroll-mt-nav" id="pitanja" aria-labelledby="pitanja-h">
     <JsonLd
       data={{
         "@context": "https://schema.org",
@@ -16,11 +16,10 @@ const HomeFaq = () => (
     <div className="wrap grid-12">
       <div className="col-span-12 lg:col-span-4">
         <div className="section-head">
-          <p className="label">Pitanja</p>
           <h2 id="pitanja-h">
-            <RevealText text="Česta pitanja o radovima" />
+            <RevealText text="Česta pitanja" />
           </h2>
-          <p>Odgovori na ono što nas investitori najčešće pitaju pre prvog obilaska.</p>
+          <p>Odgovori na ono što nas klijenti najčešće pitaju pre prvog obilaska.</p>
         </div>
       </div>
       <div className="col-span-12 lg:col-span-7 lg:col-start-6">

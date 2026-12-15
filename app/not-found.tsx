@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 // 404: the words on 5 columns, a photograph from the site on columns 7-12, the way back home
 const NotFound = () => (
   <>
-    <Navbar base="/" />
+    <Navbar base="/" action="/#kontakt" />
     <main id="top" className="pt-nav">
       <section className="section" aria-labelledby="nf-h">
         <div className="wrap grid-12">
@@ -49,7 +49,7 @@ const NotFound = () => (
         </div>
       </section>
     </main>
-    <Footer base="/" />
+    <Footer base="/" close />
   </>
 );
 

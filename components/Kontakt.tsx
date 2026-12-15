@@ -9,20 +9,20 @@ const lines = [
 
 // How to reach us: what happens next on the left, the two lines and the e-mail as large rows on the right
 const Kontakt = ({ title = "Zatražite ponudu za vaš objekat" }: { title?: string }) => (
-  <section className="section" id="upit" aria-labelledby="upit-h">
+  <section className="section scroll-mt-nav" id="kontakt" aria-labelledby="kontakt-h">
     <div className="wrap grid-12">
       <div className="col-span-12 lg:col-span-5">
         <div className="section-head">
-          <h2 id="upit-h"><RevealText text={title} /></h2>
-          <p>Pozovite nas ili pošaljite e-poštu sa opisom objekta i radova. Dogovaramo obilazak i šaljemo pisanu ponudu.</p>
+          <h2 id="kontakt-h"><RevealText text={title} /></h2>
+          <p>Pozovite nas ili pošaljite e-poštu sa opisom objekta, lokacijom i radovima koje planirate. Dogovaramo obilazak i šaljemo pisanu ponudu.</p>
         </div>
-        <dl className="grid grid-cols-2 gap-gutter text-small">
+        <dl className="grid grid-cols-2 gap-gutter">
           <div className="grid gap-1">
-            <dt className="text-stone-500">Sedište</dt>
+            <dt className="text-small text-stone-500">Sedište</dt>
             <dd className="font-medium">{contact.town}, Srbija</dd>
           </div>
           <div className="grid gap-1">
-            <dt className="text-stone-500">Područje rada</dt>
+            <dt className="text-small text-stone-500">Područje rada</dt>
             <dd className="font-medium">Cela Srbija</dd>
           </div>
         </dl>

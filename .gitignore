@@ -38,3 +38,6 @@ next-env.d.ts
 # design checks
 .taste-skill/
 shots/
+
+# files the client sent (already unpacked into public/)
+wetransfer_*.zip

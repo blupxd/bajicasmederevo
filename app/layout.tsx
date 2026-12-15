@@ -14,9 +14,9 @@ const schibsted = Schibsted_Grotesk({
   display: "swap",
 });
 
-const title = "Bajica Smederevo | Restauracija fasada, teraco i epoxy podovi";
+const title = "Bajica Smederevo | Građevinska firma, restauracija i podovi";
 const description =
-  "Porodična građevinska firma iz Smedereva, tri generacije: restauracija fasada i spomenika kulture, teraco, mermerni i epoxy podovi.";
+  "Porodična građevinska firma iz Smedereva od 1980. godine: restauracija nasleđa, građevinski radovi, epoksidni i mikrocementni podovi.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -60,6 +60,8 @@ const business = {
   url: `${siteUrl}/`,
   logo: `${siteUrl}/assets/logo.svg`,
   image: `${siteUrl}/opengraph-image.png`,
+  foundingDate: "1980",
+  slogan: "Oživljavamo istoriju, gradimo budućnost",
   email: contact.email,
   telephone: phones.map((p) => p.e164),
   address: { "@type": "PostalAddress", addressLocality: "Smederevo", addressCountry: "RS" },

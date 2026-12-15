@@ -44,9 +44,9 @@ const config: Config = {
     },
     extend: {
       fontSize: {
-        label: ["13px", { lineHeight: "1.4" }],
-        small: ["14px", { lineHeight: "1.5" }],
-        body: ["16px", { lineHeight: "1.55" }],
+        label: ["14px", { lineHeight: "1.4" }],
+        small: ["15px", { lineHeight: "1.5" }],
+        body: ["17px", { lineHeight: "1.6" }],
         lead: ["var(--t-lead)", { lineHeight: "1.5" }],
         card: ["var(--t-card)", { lineHeight: "1.3", letterSpacing: "-0.01em" }],
         h3: ["var(--t-h3)", { lineHeight: "1.2", letterSpacing: "-0.035em" }],
@@ -64,7 +64,16 @@ const config: Config = {
       maxWidth: { wrap: "1280px", head: "760px" },
       transitionTimingFunction: { out: "cubic-bezier(.2, .7, .2, 1)" },
       // the floating call button's ring: runs out from the square and fades
-      keyframes: { ring: { "0%": { transform: "scale(1)", opacity: "0.9" }, "100%": { transform: "scale(1.6)", opacity: "0" } } },
+      keyframes: {
+        ring: { "0%": { transform: "scale(1)", opacity: "0.9" }, "100%": { transform: "scale(1.6)", opacity: "0" } },
+        // a hero photograph on load: a warm-white cover lifts off it from the foot up while the picture settles
+        curtain: { from: { transform: "scaleY(1)" }, to: { transform: "scaleY(0)" } },
+        settle: { from: { transform: "scale(1.06)" }, to: { transform: "scale(1)" } },
+      },
+      animation: {
+        curtain: "curtain .9s cubic-bezier(.7, 0, .2, 1) both",
+        settle: "settle 1.6s cubic-bezier(.2, .7, .2, 1) both",
+      },
       transitionDuration: { DEFAULT: "180ms" },
     },
   },

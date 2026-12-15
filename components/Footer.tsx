@@ -5,22 +5,25 @@ import Arrow from "./Arrow";
 import Share from "./Share";
 import { RevealText } from "@/components/Reveal";
 
-const columns = (base: string): { title: string; links: { label: string; href?: string }[] }[] => [
+const columns = (base: string): { title: string; span: string; links: { label: string; href?: string }[] }[] => [
   {
     title: "Usluge",
+    span: "sm:col-span-4 lg:col-span-3 lg:col-start-6",
     links: services.map((s) => ({ label: s.footerName, href: serviceHref(s) })),
   },
   {
     title: "Firma",
+    span: "sm:col-span-4 lg:col-span-2",
     links: [
-      { label: "Izabrani projekti", href: `${base}#projekti` },
-      { label: "Postupak rada", href: `${base}#postupak` },
       { label: "O firmi", href: `${base}#o-nama` },
+      { label: "Postupak rada", href: `${base}#postupak` },
+      { label: "Spisak referenci", href: "/reference" },
       { label: "Galerija radova", href: "/galerija" },
     ],
   },
   {
     title: "Kontakt",
+    span: "sm:col-span-4 lg:col-span-2",
     links: [
       ...phones.map((p) => ({ label: `Tel. ${p.label}`, href: p.href })),
       { label: contact.email, href: `mailto:${contact.email}` },
@@ -30,7 +33,7 @@ const columns = (base: string): { title: string; links: { label: string; href?: 
 ];
 
 // The footer on the charcoal ground: the close (the main action) on pages without the contact section, then the links
-const Footer = ({ base = "", close = true }: { base?: "" | "/"; close?: boolean }) => (
+const Footer = ({ base = "", close = false }: { base?: "" | "/"; close?: boolean }) => (
   <footer className="on-dark bg-charcoal pb-10 pt-16 text-stone-50 lg:pt-24" aria-labelledby={close ? "close-h" : undefined}>
     <div className="wrap">
       {close && (
@@ -63,24 +66,25 @@ const Footer = ({ base = "", close = true }: { base?: "" | "/"; close?: boolean 
               </a>
             </div>
             <p className="max-w-[40ch] text-stone-300">
-              Porodična građevinska firma: restauracija fasada i kulturnog nasleđa, teraco, mermerni i epoxy podovi. Smederevo, Srbija.
+              Porodična građevinska firma iz Smedereva, od 1980. godine: restauracija kulturnog nasleđa, građevinski radovi, epoksidni i
+              mikrocementni podovi.
             </p>
           </div>
-          {columns(base).map((c, i) => (
-            <div key={c.title} className={`col-span-6 sm:col-span-4 lg:col-span-2 ${i === 0 ? "lg:col-start-7" : ""}`}>
-              <h4 className="mb-4 text-small font-medium text-stone-300">{c.title}</h4>
-              <ul className="grid gap-2">
+          {columns(base).map((c) => (
+            <div key={c.title} className={`col-span-12 ${c.span}`}>
+              <h4 className="mb-3 text-small font-medium text-stone-300">{c.title}</h4>
+              <ul className="grid">
                 {c.links.map((l) => (
                   <li key={l.label}>
                     {l.href ? (
                       <a
-                        className="underline decoration-transparent underline-offset-4 transition-colors hover:decoration-green-500"
+                        className="inline-block py-2 underline decoration-transparent underline-offset-4 transition-colors hover:decoration-green-500 lg:py-1.5"
                         href={l.href}
                       >
                         {l.label}
                       </a>
                     ) : (
-                      l.label
+                      <span className="inline-block py-2 lg:py-1.5">{l.label}</span>
                     )}
                   </li>
                 ))}
@@ -95,7 +99,7 @@ const Footer = ({ base = "", close = true }: { base?: "" | "/"; close?: boolean 
             {social.map((s) => (
               <li key={s.href}>
                 <a
-                  className="group flex items-center gap-2 font-medium transition-colors hover:text-green-300"
+                  className="group flex h-11 items-center gap-2 font-medium transition-colors hover:text-green-300"
                   href={s.href}
                   target="_blank"
                   rel="noopener noreferrer"

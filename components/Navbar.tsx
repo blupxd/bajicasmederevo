@@ -1,45 +1,52 @@
 "use client";
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
-import { CaretDown, List, X } from "@phosphor-icons/react/dist/ssr";
-import { contact, mainAction, navAction, phones } from "@/constants";
+import { CaretDown, Equals, Phone, X } from "@phosphor-icons/react/dist/ssr";
+import { contact, navAction, phones } from "@/constants";
 import { serviceHref, services } from "@/constants/services";
 import Arrow from "./Arrow";
 import Photo, { zoom } from "./Photo";
 
-// A word in the bar: a 2px green line draws under it from the left on hover and focus
+// A word in the bar: a 2px green line draws under it from the left on hover and focus, and stays under the current page
 const barLink =
-  "relative inline-flex h-9 items-center gap-1 whitespace-nowrap px-3 text-[15px] font-medium " +
-  "after:absolute after:inset-x-3 after:-bottom-0.5 after:h-0.5 after:origin-right after:scale-x-0 after:bg-green-500 " +
+  "relative inline-flex h-11 items-center gap-1 whitespace-nowrap px-3 text-[15px] font-medium " +
+  "after:absolute after:inset-x-3 after:bottom-1 after:h-0.5 after:origin-right after:scale-x-0 after:bg-green-500 " +
   "after:transition-transform after:ease-out hover:after:origin-left hover:after:scale-x-100 " +
   "focus-visible:after:origin-left focus-visible:after:scale-x-100 aria-[current=page]:after:scale-x-100";
+
+// A word in the phone sheet
+const sheetLink =
+  "flex flex-1 items-baseline gap-4 py-3.5 text-[clamp(28px,7vw,44px)] leading-none tracking-[-0.035em] aria-[current=page]:text-green-500";
 
 // The sheet's items come in one after another once the sheet has opened, and leave together
 const enter = (i: number) => ({
   initial: { opacity: 0, y: 14 },
-  animate: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.2, 0.7, 0.2, 1], delay: 0.18 + i * 0.06 } },
+  animate: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.2, 0.7, 0.2, 1], delay: 0.18 + i * 0.05 } },
   exit: { opacity: 0, transition: { duration: 0.15 } },
 });
 
-// The words left, the logo on the centre line, the phone and the main action right. The bar slides away
-// while the page scrolls down and comes back on the first scroll up; a green line under it fills with
-// the reading position. Under 1024 the menu button opens a charcoal sheet over the page.
+// A slim bar: the small logo left, the words in the middle, the phone and the main action right. The bar slides
+// away while the page scrolls down and comes back on the first scroll up; a green line under it fills with the
+// reading position. "Usluge" opens a panel: the three services in large type, and the photograph of the one
+// under the pointer. Under 1024 a labelled menu button opens a charcoal sheet over the page.
 type Props = {
-  base?: "" | "/";
-  page?: "galerija" | "usluge";
-  action?: string; // where the main button goes: the page's own form, else the home page's
+  base?: "" | "/"; // "" on the home page (its links scroll), "/" elsewhere
+  page?: "usluge" | "galerija" | "reference";
+  action?: string; // where "Kontakt" and the main button go: the page's own contact section, else the home page's
 };
 
-const Navbar = ({ base = "", page, action = `${base}${mainAction.href}` }: Props) => {
+const Navbar = ({ base = "", page, action = "#kontakt" }: Props) => {
   const [open, setOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
+  const [preview, setPreview] = useState(0); // the service whose photograph the panel shows
   const progress = useRef<HTMLDivElement>(null);
 
   const links = [
-    { label: "Projekti", href: `${base}#projekti` },
-    { label: "O nama", href: `${base}#o-nama` },
     { label: "Galerija", href: "/galerija", current: page === "galerija" },
+    { label: "Reference", href: "/reference", current: page === "reference" },
+    { label: "O nama", href: `${base}#o-nama` },
+    { label: "Kontakt", href: action },
   ];
 
   // hide on the way down (past the first 120px), show on the way up; one frame per scroll burst
@@ -92,34 +99,29 @@ const Navbar = ({ base = "", page, action = `${base}${mainAction.href}` }: Props
         ${open ? "border-stone-50/15 bg-charcoal text-stone-50" : "border-charcoal/10 bg-stone-50"}
         ${hidden && !open ? "-translate-y-full" : "translate-y-0"}`}
       >
-        <div className="wrap flex h-full items-center lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
+        <div className="wrap flex h-full items-center gap-6">
           <a
             className="absolute h-px w-px overflow-hidden whitespace-nowrap [clip-path:inset(50%)] focus:z-[60] focus:inline-flex focus:h-10 focus:w-auto focus:items-center focus:bg-green-500 focus:px-4 focus:text-charcoal focus:[clip-path:none]"
-            href={`${base}#top`}
+            href="#top"
           >
             Preskočite na sadržaj
           </a>
 
-          <a
-            className="flex-none lg:col-start-2 lg:row-start-1"
-            href={base ? "/" : "#top"}
-            aria-label="Bajica Smederevo, početna"
-            onClick={close}
-          >
+          <a className="flex-none" href={base ? "/" : "#top"} aria-label="Bajica Smederevo, početna" onClick={close}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={open ? "/assets/logo-horizontal-light.svg" : "/assets/logo-horizontal.svg"}
               alt="Bajica Smederevo"
               width={254}
               height={40}
-              className="h-8 w-auto sm:h-10"
+              className="h-[26px] w-auto lg:h-7 xl:h-[30px]"
             />
           </a>
 
           {/* the bar's words, from 1024 up */}
-          <nav className="hidden h-full items-center lg:col-start-1 lg:row-start-1 lg:flex" aria-label="Glavni meni">
+          <nav className="mx-auto hidden h-full items-center lg:flex" aria-label="Glavni meni">
             <div className="group/usluge flex h-full items-center">
-              <a className={`${barLink} pl-0 after:left-0`} href="/usluge" aria-current={page === "usluge" ? "page" : undefined}>
+              <a className={barLink} href="/usluge" aria-current={page === "usluge" ? "page" : undefined}>
                 Usluge
                 <CaretDown
                   size={14}
@@ -127,25 +129,49 @@ const Navbar = ({ base = "", page, action = `${base}${mainAction.href}` }: Props
                   aria-hidden="true"
                 />
               </a>
-              {/* the services panel: opens after 150ms of hover intent, or on keyboard focus */}
+              {/* the services panel: opens after 150ms of hover intent, or on keyboard focus. The three services
+                  in large type on columns 1-7; on columns 8-12 the photograph of the one under the pointer */}
               <div
-                className="invisible absolute inset-x-0 top-full -translate-y-1.5 border-b border-t border-charcoal/10 bg-stone-50 pb-16 pt-12 opacity-0
+                className="invisible absolute inset-x-0 top-full -translate-y-1.5 border-b border-t border-charcoal/10 bg-stone-50 pb-10 pt-8 opacity-0
                 transition-[opacity,transform,visibility] duration-150 ease-out
                 group-focus-within/usluge:visible group-focus-within/usluge:translate-y-0 group-focus-within/usluge:opacity-100
                 group-hover/usluge:visible group-hover/usluge:translate-y-0 group-hover/usluge:opacity-100 group-hover/usluge:delay-150"
               >
                 <div className="wrap grid-12">
-                  {services.map((s) => (
-                    <div key={s.slug} className="group relative col-span-3 grid gap-3">
-                      <div className="relative aspect-[4/3] overflow-hidden bg-stone-100">
-                        <Photo photo={s.navPhoto} sizes="320px" className={zoom} />
-                      </div>
-                      <a className="card-link text-card font-medium" href={serviceHref(s)}>
-                        {s.name}
-                      </a>
-                      <span className="text-small text-stone-500">{s.short}</span>
-                    </div>
-                  ))}
+                  <div className="col-span-7 flex flex-col">
+                    <ul className="border-t border-charcoal/10">
+                      {services.map((s, i) => (
+                        <li key={s.slug} className="border-b border-charcoal/10">
+                          <a
+                            className="group flex items-center gap-6 py-5 outline-offset-[-2px]"
+                            href={serviceHref(s)}
+                            onMouseEnter={() => setPreview(i)}
+                            onFocus={() => setPreview(i)}
+                          >
+                            <span className="text-[clamp(28px,2.6vw,38px)] leading-[1.1] tracking-[-0.035em] transition-colors group-hover:text-green-700 group-focus-visible:text-green-700">
+                              {s.name}
+                            </span>
+                            <span className="ml-auto text-right text-small text-charcoal-600">{s.short}</span>
+                            <Arrow size={20} />
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                    <a className="link group mt-auto self-start pt-6" href="/usluge">
+                      Pregled svih usluga
+                      <Arrow />
+                    </a>
+                  </div>
+                  <div className="relative col-span-5 min-h-[300px] overflow-hidden bg-stone-100">
+                    {services.map((s, i) => (
+                      <Photo
+                        key={s.slug}
+                        photo={s.cardPhoto}
+                        sizes="(min-width: 1024px) 40vw, 1px"
+                        className={`transition-opacity duration-300 ease-out motion-reduce:transition-none ${i === preview ? "opacity-100" : "opacity-0"}`}
+                      />
+                    ))}
+                  </div>
                 </div>
               </div>
             </div>
@@ -156,27 +182,26 @@ const Navbar = ({ base = "", page, action = `${base}${mainAction.href}` }: Props
             ))}
           </nav>
 
-          <div className="hidden items-center gap-4 justify-self-end lg:col-start-3 lg:row-start-1 lg:flex">
-            <a className={`${barLink} px-2 tabular-nums after:inset-x-2`} href={contact.phoneHref}>
+          <div className="ml-auto hidden items-center gap-4 lg:flex">
+            <a className={`${barLink} gap-2 px-2 tabular-nums after:inset-x-2 max-xl:hidden`} href={contact.phoneHref}>
+              <Phone size={16} className="text-green-700" aria-hidden="true" />
               {contact.phone}
             </a>
-            <a className="btn btn-primary text-[15px]" href={action}>
+            <a className="btn btn-primary h-10 px-5 text-[15px]" href={action}>
               {navAction}
             </a>
           </div>
 
-          {/* the menu button: Phosphor's list, a cross while the sheet is open */}
+          {/* the menu button, with its word: Phosphor's list, a cross while the sheet is open */}
           <button
-            className={`relative ml-auto grid size-11 flex-none place-items-center border transition-colors lg:hidden ${
-              open ? "border-stone-50/30 hover:border-stone-50/60" : "border-charcoal/20 hover:border-charcoal/40"
-            }`}
+            className="-mr-2 ml-auto flex h-11 flex-none items-center gap-2 px-2 font-medium lg:hidden"
             type="button"
             aria-expanded={open}
             aria-controls="nav-sheet"
-            aria-label={open ? "Zatvorite meni" : "Otvorite meni"}
             onClick={() => setOpen((o) => !o)}
           >
-            {open ? <X size={22} aria-hidden="true" /> : <List size={22} aria-hidden="true" />}
+            {open ? <X size={24} aria-hidden="true" /> : <Equals size={24} aria-hidden="true" />}
+            {open ? "Zatvori" : "Meni"}
           </button>
         </div>
 
@@ -199,24 +224,25 @@ const Navbar = ({ base = "", page, action = `${base}${mainAction.href}` }: Props
             animate={{ clipPath: "inset(0% 0% 0% 0%)", transition: { duration: 0.5, ease: [0.7, 0, 0.2, 1] } }}
             exit={{ clipPath: "inset(0% 0% 100% 0%)", transition: { duration: 0.35, ease: [0.7, 0, 0.2, 1] } }}
           >
-            <nav className="wrap flex-1 pt-6" aria-label="Glavni meni">
+            <nav className="wrap flex-1 pt-4" aria-label="Glavni meni">
               <ol>
-                <motion.li {...enter(0)}>
+                <motion.li {...enter(0)} className="border-b border-stone-50/15">
+                  <a className={sheetLink} href={base ? "/" : "#top"} onClick={close}>
+                    <span className="w-6 text-label tracking-normal text-green-500">01</span>
+                    Početna
+                  </a>
+                </motion.li>
+                <motion.li {...enter(1)}>
                   <div className="flex items-center border-b border-stone-50/15">
-                    <a
-                      className="flex flex-1 items-baseline gap-4 py-4 text-[clamp(32px,8vw,48px)] leading-none tracking-[-0.035em]"
-                      href="/usluge"
-                      aria-current={page === "usluge" ? "page" : undefined}
-                      onClick={close}
-                    >
-                      <span className="w-6 text-label tracking-normal text-green-500">01</span>
+                    <a className={sheetLink} href="/usluge" aria-current={page === "usluge" ? "page" : undefined} onClick={close}>
+                      <span className="w-6 text-label tracking-normal text-green-500">02</span>
                       Usluge
                     </a>
                     <button
                       className="grid size-11 place-items-center border border-stone-50/30"
                       type="button"
                       aria-expanded={servicesOpen}
-                      aria-label="Prikažite usluge"
+                      aria-label={servicesOpen ? "Sakrijte usluge" : "Prikažite tri usluge"}
                       onClick={() => setServicesOpen((s) => !s)}
                     >
                       <CaretDown
@@ -226,7 +252,7 @@ const Navbar = ({ base = "", page, action = `${base}${mainAction.href}` }: Props
                       />
                     </button>
                   </div>
-                  {/* the four services with their photographs, opening in place */}
+                  {/* the three services with their photographs, opening in place */}
                   <AnimatePresence initial={false}>
                     {servicesOpen && (
                       <motion.ul
@@ -243,7 +269,7 @@ const Navbar = ({ base = "", page, action = `${base}${mainAction.href}` }: Props
                               onClick={close}
                             >
                               <span className="relative size-14 flex-none overflow-hidden bg-charcoal-700">
-                                <Photo photo={s.navPhoto} sizes="112px" className={zoom} />
+                                <Photo photo={s.cardPhoto} sizes="112px" className={zoom} />
                               </span>
                               <span className="grid">
                                 <span className="font-medium">{s.name}</span>
@@ -257,14 +283,9 @@ const Navbar = ({ base = "", page, action = `${base}${mainAction.href}` }: Props
                   </AnimatePresence>
                 </motion.li>
                 {links.map((l, i) => (
-                  <motion.li key={l.label} {...enter(i + 1)}>
-                    <a
-                      className="flex items-baseline gap-4 border-b border-stone-50/15 py-4 text-[clamp(32px,8vw,48px)] leading-none tracking-[-0.035em] aria-[current=page]:text-green-500"
-                      href={l.href}
-                      aria-current={l.current ? "page" : undefined}
-                      onClick={close}
-                    >
-                      <span className="w-6 text-label tracking-normal text-green-500">{String(i + 2).padStart(2, "0")}</span>
+                  <motion.li key={l.label} {...enter(i + 2)} className="border-b border-stone-50/15">
+                    <a className={sheetLink} href={l.href} aria-current={l.current ? "page" : undefined} onClick={close}>
+                      <span className="w-6 text-label tracking-normal text-green-500">{String(i + 3).padStart(2, "0")}</span>
                       {l.label}
                     </a>
                   </motion.li>
@@ -272,23 +293,23 @@ const Navbar = ({ base = "", page, action = `${base}${mainAction.href}` }: Props
               </ol>
             </nav>
 
-            <motion.div {...enter(links.length + 1)}>
-              <div className="wrap grid gap-5 pb-8 pt-10">
-                <dl className="grid gap-4 text-small sm:grid-cols-2 sm:gap-gutter">
+            <motion.div {...enter(links.length + 2)}>
+              <div className="wrap grid gap-5 pb-8 pt-8">
+                <dl className="grid gap-4 sm:grid-cols-2 sm:gap-gutter">
                   <div className="grid gap-1">
-                    <dt className="text-stone-300">Telefon</dt>
+                    <dt className="text-small text-stone-300">Telefon</dt>
                     {phones.map((p) => (
                       <dd key={p.href}>
-                        <a className="font-medium tabular-nums" href={p.href}>
+                        <a className="inline-flex h-9 items-center text-lead font-medium tabular-nums" href={p.href}>
                           {p.label}
                         </a>
                       </dd>
                     ))}
                   </div>
-                  <div className="grid gap-1">
-                    <dt className="text-stone-300">E-pošta</dt>
+                  <div className="grid content-start gap-1">
+                    <dt className="text-small text-stone-300">E-pošta</dt>
                     <dd>
-                      <a className="font-medium" href={`mailto:${contact.email}`}>
+                      <a className="inline-flex h-9 items-center text-lead font-medium" href={`mailto:${contact.email}`}>
                         {contact.email}
                       </a>
                     </dd>

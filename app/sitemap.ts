@@ -14,6 +14,7 @@ const sitemap = (): MetadataRoute.Sitemap => {
       priority: 0.9,
     })),
     { url: `${siteUrl}/galerija`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${siteUrl}/reference`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
   ];
 };
 
