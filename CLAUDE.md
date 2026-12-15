@@ -109,4 +109,12 @@ Open: the three steps have no pictures yet (the client wants AI or Pinterest pic
 used; the slots are `steps[].photo` and `public/assets/koraci/`); the full reference list from the client; rights
 to the six `primena` pictures; the "Elite Crete Systems" mention (only in his newer text); the domain (www or
 not); the figure "100+". The client asked about a "Zatražite procenu radova" form with photo upload: not built,
-waiting for the user's decision. Nothing is committed yet.
+waiting for the user's decision.
+
+Deploys: the repo is wired to three Vercel projects. `bajicanew` (the new site) builds the `test` branch fine;
+the two old ones (`bajicasmederevo`, `bajicasmederevo-jv91`, the old site's production from `main`) have failed
+within seconds of every push since 2026-11-07, which is what puts the red mark on GitHub. Probable cause, not
+confirmed (their logs need the user's Vercel login): they date from 2024 and sit on a Node.js version Vercel no
+longer offers (26.x, 24.x and 22.x are available). `"engines": { "node": "26.x" }` in `package.json` overrides
+the project setting; added locally on 2026-12-15, not committed (the user commits and pushes himself).
+Do not touch `main`: work stays on `test`.
