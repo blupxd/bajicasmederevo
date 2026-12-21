@@ -25,10 +25,13 @@ const WorkGallery = ({ projects }: { projects: Project[] }) => {
           n += p.photos.length;
           return (
             <article key={p.folder} className="grid gap-5">
-              <div className="flex items-baseline justify-between gap-4 border-t border-charcoal/15 pt-4">
-                <h3 className="text-card font-medium">{p.title}</h3>
-                <span className="flex-none text-small text-stone-500">{photosCount(p.photos.length)}</span>
-              </div>
+              {/* one folder alone (the floors) needs no name of its own: the section's heading says it */}
+              {projects.length > 1 && (
+                <div className="flex items-baseline justify-between gap-4 border-t border-charcoal/15 pt-4">
+                  <h3 className="text-card font-medium">{p.title}</h3>
+                  <span className="flex-none text-small text-stone-500">{photosCount(p.photos.length)}</span>
+                </div>
+              )}
               <PhotoGrid tiles={p.photos} name={p.title} first={first} onOpen={viewer.setOpen} />
             </article>
           );

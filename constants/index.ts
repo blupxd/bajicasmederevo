@@ -4,6 +4,8 @@
 export const H = "/gallery/Restauracija i Očuvanje Kulturnog Nasleđa";
 export const G = "/gallery/Građevinski Radovi za Industrijske i Poslovne Prostore";
 export const E = "/gallery/Epoksidni i mikrocementni podovi";
+// the floors' one folder: the client's photographs and the six he sent from the system's maker, mixed as he asked
+export const EP = `${E}/Epoksidni i mikrocementni podovi`;
 
 export const siteUrl = "https://www.bajica.rs";
 
@@ -52,7 +54,7 @@ export const hero = {
     },
     {
       photo: {
-        src: `${E}/Izrada epoksidnih i mikrocementnih podova/02-nanosenje-zavrsnog-sloja.webp`,
+        src: `${EP}/09-nanosenje-zavrsnog-sloja.webp`,
         alt: "Majstor valjkom nanosi završni sloj sivog epoksidnog poda",
         pos: "50% 48%",
       } as Photo,
@@ -62,13 +64,9 @@ export const hero = {
 };
 
 // The home page's way into the three services (the services themselves: constants/services.ts)
-export const servicesIntro = {
-  id: "usluge",
-  title: "Naše usluge",
-  lead: "Izaberite uslugu da vidite šta obuhvata, gde je primenjujemo i fotografije sa naših gradilišta.",
-};
+export const servicesIntro = { id: "usluge", title: "Naše usluge" };
 
-// The deep-green band: the old site's "O nama" and its quote, in the client's words
+// The grey band (the logo's grey): the old site's "O nama" and its quote, in the client's words
 export const about = {
   id: "o-nama",
   label: "O nama",
@@ -80,8 +78,8 @@ export const about = {
   quote: "Trudimo se da pružimo vrhunske građevinske usluge i rešenja koja osiguravaju najbolje rezultate.",
   // the old site kept its three figures here, under "O nama"
   facts: [
-    { label: "Osnovani", value: "1980. godine" },
-    { label: "Završeni projekti", value: "100+" },
+    { label: "Osnovani", value: "1980-ih godina" },
+    { label: "Završeni projekti", value: "1000+" },
     { label: "Područje rada", value: "Cela Srbija" },
   ],
   photo: {
@@ -90,6 +88,20 @@ export const about = {
     pos: "50% 55%",
   } as Photo,
 };
+
+// The moving strip of photographs on the home page (the old site had one): real jobs only, heritage and industry
+export const strip: Photo[] = [
+  { src: `${H}/Smederevska tvrđava - sanacija Tvrđava Kula 9/SAJT 3.webp`, alt: "Kula 9 Smederevske tvrđave pod skelom" },
+  { src: `${H}/Gimnazija Smederevo - sanacija fasade/IMG_0737.webp`, alt: "Fasada Gimnazije u Smederevu posle sanacije" },
+  { src: `${G}/Buda bar - izrada teraco poda/SAJT 1.webp`, alt: "Novi teraco pod u Buddha Baru u Beogradu" },
+  { src: `${G}/Železara Smederevo - sanacija bazena otpadnih voda/SDC13703.webp`, alt: "Sanacija bazena otpadnih voda u Železari Smederevo" },
+  { src: `${H}/Kapela Dine Mančića - sanacija/KAPELA 2.webp`, alt: "Obnovljena kapela Dine Mančića" },
+  { src: `${G}/Kalemegdan business centar - restauracija teraco stepeništa/2.webp`, alt: "Majstori restauriraju teraco stepenište" },
+  { src: `${H}/Hram Svetog Đorđa - sanacija fasade/SAJT 1.webp`, alt: "Hram Svetog Đorđa pod skelom tokom sanacije fasade" },
+  { src: `${G}/Metech - epoxy sanacija poda/IMG_5082.webp`, alt: "Priprema betonskog poda za epoxy sanaciju u Metechu" },
+  { src: `${H}/Sanacija fasade Kralja Petra/SAJT 1.webp`, alt: "Obnovljena fasada zgrade u ulici Kralja Petra" },
+  { src: `${H}/Kapela Dine Mančića - sanacija/2019_11_04_15_35_IMG_1740.webp`, alt: "Majstori na skeli oko kapele Dine Mančića" },
+];
 
 // The three steps. The client wants new, themed pictures here (not the site photographs used before): put them in
 // public/assets/koraci/ and give each step its `photo`; until then the steps stand as numbers and words.
@@ -147,7 +159,7 @@ export const notFoundPhoto: Photo = {
 export const galleryGroups: { folder: string; title: string; service: string }[] = [
   {
     folder: "Restauracija i Očuvanje Kulturnog Nasleđa",
-    title: "Restauracija i očuvanje kulturnog nasleđa",
+    title: "Restauracija kulturnog nasleđa",
     service: "restauracija-kulturnog-nasledja",
   },
   {

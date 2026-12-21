@@ -19,8 +19,6 @@ const config: Config = {
         550: "#80A62C", // the primary button's hover (charcoal on it 5.8:1)
         600: "#6D8D2B",
         700: "#546E1D", // links and small green text on warm white (5.2:1)
-        800: "#344413",
-        900: "#25300F", // the one deep-green band, #o-nama (warm white on it 12.5:1)
       },
       // neutrals, from the logo's charcoal and grey
       charcoal: {
@@ -41,6 +39,8 @@ const config: Config = {
     boxShadow: { none: "none" },
     fontFamily: {
       sans: ["var(--font-schibsted)", "system-ui", "sans-serif"],
+      // the headlines of the client's Instagram posts: a high-contrast serif, set semibold
+      serif: ["var(--font-serif)", "Georgia", "serif"],
     },
     extend: {
       fontSize: {
@@ -50,8 +50,8 @@ const config: Config = {
         lead: ["var(--t-lead)", { lineHeight: "1.5" }],
         card: ["var(--t-card)", { lineHeight: "1.3", letterSpacing: "-0.01em" }],
         h3: ["var(--t-h3)", { lineHeight: "1.2", letterSpacing: "-0.035em" }],
-        h2: ["var(--t-h2)", { lineHeight: "1.1", letterSpacing: "-0.035em" }],
-        h1: ["var(--t-h1)", { lineHeight: "1.04", letterSpacing: "-0.042em" }],
+        h2: ["var(--t-h2)", { lineHeight: "1.08", letterSpacing: "-0.01em" }],
+        h1: ["var(--t-h1)", { lineHeight: "1.02", letterSpacing: "-0.015em" }],
       },
       spacing: {
         nav: "var(--nav)",
@@ -69,10 +69,20 @@ const config: Config = {
         // a hero photograph on load: a warm-white cover lifts off it from the foot up while the picture settles
         curtain: { from: { transform: "scaleY(1)" }, to: { transform: "scaleY(0)" } },
         settle: { from: { transform: "scale(1.06)" }, to: { transform: "scale(1)" } },
+        // the strip of photographs on the home page (the old site's moving row): one copy's width, then again
+        strip: { from: { transform: "translateX(0)" }, to: { transform: "translateX(-50%)" } },
+        // the hero's construction lines draw themselves; its green rule runs out from the left; its logo rises
+        draw: { from: { strokeDashoffset: "1" }, to: { strokeDashoffset: "0" } },
+        "draw-x": { from: { transform: "scaleX(0)" }, to: { transform: "scaleX(1)" } },
+        rise: { from: { opacity: "0", transform: "translateY(12px)" }, to: { opacity: "1", transform: "translateY(0)" } },
       },
       animation: {
         curtain: "curtain .9s cubic-bezier(.7, 0, .2, 1) both",
         settle: "settle 1.6s cubic-bezier(.2, .7, .2, 1) both",
+        strip: "strip 80s linear infinite",
+        draw: "draw 1.4s cubic-bezier(.6, 0, .2, 1) both",
+        "draw-x": "draw-x .9s cubic-bezier(.6, 0, .2, 1) .5s both",
+        rise: "rise .7s cubic-bezier(.2, .7, .2, 1) both",
       },
       transitionDuration: { DEFAULT: "180ms" },
     },

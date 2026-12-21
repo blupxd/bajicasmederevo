@@ -29,6 +29,8 @@
   html { -webkit-text-size-adjust: 100%; }
   body { @apply bg-stone-50 text-body text-charcoal antialiased; }
   h1, h2, h3, h4 { @apply font-normal; text-wrap: balance; overflow-wrap: break-word; }
+  /* h1 and h2 in the serif of the client's Instagram posts; h3 and smaller stay in the sans */
+  h1, h2 { @apply font-serif font-semibold; }
   h1 { @apply text-h1; }
   h2 { @apply text-h2; }
   p { text-wrap: pretty; }
@@ -51,7 +53,7 @@
   /* a section's small green marker: a 12px square in the logo green before the label */
   .label { @apply inline-flex items-center gap-3 text-label font-medium text-stone-500; }
   .label::before { content: ""; @apply size-3 flex-none bg-green-500; }
-  .on-dark .label { @apply text-stone-300; }
+  .on-dark .label { @apply text-stone-50/80; }
 
   /* one button look: square, 48px, the logo green with a charcoal label; steps on hover, presses on click */
   .btn {
@@ -64,6 +66,8 @@
   .btn-text {
     @apply px-2 underline decoration-charcoal/25 underline-offset-4 hover:decoration-current;
   }
+
+  .on-dark .btn-text { @apply decoration-stone-50/40; }
 
   /* a text link: green on light grounds, light green on dark, an arrow that moves 3px on hover */
   .link {

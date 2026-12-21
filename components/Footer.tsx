@@ -66,7 +66,7 @@ const Footer = ({ base = "", close = false }: { base?: "" | "/"; close?: boolean
               </a>
             </div>
             <p className="max-w-[40ch] text-stone-300">
-              Porodična građevinska firma iz Smedereva, od 1980. godine: restauracija kulturnog nasleđa, građevinski radovi, epoksidni i
+              Porodična građevinska firma iz Smedereva, od 1980-ih godina: restauracija kulturnog nasleđa, građevinski radovi, epoksidni i
               mikrocementni podovi.
             </p>
           </div>

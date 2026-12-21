@@ -1,7 +1,8 @@
 import { type Service, serviceHref } from "@/constants/services";
 import { photosCount } from "@/lib/format";
 import Arrow from "./Arrow";
-import Photo, { zoom } from "./Photo";
+import { zoom } from "./Photo";
+import Rotator from "./Rotator";
 
 type Props = {
   items: Service[];
@@ -28,11 +29,13 @@ const ServiceCards = ({ items, counts, heading: Heading = "h3" }: Props) => {
               pair ? "lg:aspect-[3/2]" : "sm:group-last:aspect-[21/9] lg:aspect-[4/5] lg:group-last:aspect-[4/5]"
             }`}
           >
-            <Photo
-              photo={s.cardPhoto}
+            {/* a folder with more photographs (the floors) turns through them */}
+            <Rotator
+              photos={[s.cardPhoto, ...(s.cardMore ?? [])]}
               sizes={pair ? "(max-width: 639px) 104px, (max-width: 1023px) 50vw, 640px" : "(max-width: 639px) 104px, (max-width: 1023px) 100vw, 420px"}
               quality={85}
               className={zoom}
+              every={4500}
             />
           </div>
           <div className="grid gap-1.5 sm:gap-2">

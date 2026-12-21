@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Phone } from "@phosphor-icons/react/dist/ssr";
 import Arrow from "@/components/Arrow";
@@ -10,6 +9,7 @@ import JsonLd from "@/components/JsonLd";
 import Kontakt from "@/components/Kontakt";
 import Navbar from "@/components/Navbar";
 import HeroPhoto from "@/components/HeroPhoto";
+import Lines from "@/components/Lines";
 import Photo from "@/components/Photo";
 import ServiceCards from "@/components/ServiceCards";
 import WorkGallery from "@/components/WorkGallery";
@@ -100,24 +100,28 @@ const ServicePage = async ({ params }: Params) => {
       />
       <Navbar base="/" page="usluge" />
       <main id="top">
-        {/* the first screen, in the home hero's manner: the name large on the warm white ground, the client's
-            opening line and the two actions under it, then the work in its own colours with the job named */}
-        <section className="mt-nav pt-6 sm:pt-8 lg:pt-10" aria-labelledby="usluga-h">
-          <div className="wrap">
-            <nav aria-label="Putanja" className="mb-5 text-small text-charcoal-600 lg:mb-7">
+        {/* the first screen, in the home hero's manner (the client's Instagram posts): the name large in the serif
+            capitals on the charcoal ground, its one line in small type under it, a short green rule, the client's
+            opening line and the two actions, then the work in its own colours with the job named */}
+        <section className="on-dark relative overflow-hidden bg-charcoal pb-12 pt-[calc(var(--nav)+24px)] text-stone-50 sm:pb-16 lg:pb-20 lg:pt-[calc(var(--nav)+40px)]" aria-labelledby="usluga-h">
+          <Lines />
+          <div className="wrap relative">
+            <nav aria-label="Putanja" className="mb-5 text-small text-stone-50/75 lg:mb-7">
               <ol className="flex flex-wrap items-center gap-2">
-                <li><a className="underline decoration-charcoal/30 underline-offset-4 hover:text-charcoal hover:decoration-current" href="/">Početna</a></li>
+                <li><a className="underline decoration-stone-50/30 underline-offset-4 hover:text-stone-50 hover:decoration-current" href="/">Početna</a></li>
                 <li aria-hidden="true">/</li>
-                <li><a className="underline decoration-charcoal/30 underline-offset-4 hover:text-charcoal hover:decoration-current" href="/usluge">Usluge</a></li>
+                <li><a className="underline decoration-stone-50/30 underline-offset-4 hover:text-stone-50 hover:decoration-current" href="/usluge">Usluge</a></li>
                 <li aria-hidden="true">/</li>
-                <li aria-current="page" className="text-charcoal">{s.name}</li>
+                <li aria-current="page" className="text-stone-50">{s.name}</li>
               </ol>
             </nav>
-            <h1 id="usluga-h" className="text-balance text-[clamp(32px,8.4vw,56px)] lg:text-[clamp(56px,5.6vw,84px)]">
+            <h1 id="usluga-h" className="max-w-[18ch] text-balance text-[clamp(30px,8vw,52px)] uppercase lg:text-[clamp(50px,5vw,76px)]">
               <RevealText text={s.title} onLoad stagger={0.06} />
             </h1>
-            <Reveal onLoad delay={0.4} className="grid-12 mt-5 gap-y-6 lg:mt-8 lg:items-end">
-              <p className="col-span-12 max-w-[62ch] text-lead lg:col-span-7">{s.lead}</p>
+            <p className="mt-3 text-lead text-green-500 lg:mt-4">{s.short}</p>
+            <span className="mt-6 block h-0.5 w-40 origin-left animate-draw-x bg-green-500 motion-reduce:animate-none sm:w-56 lg:mt-8 lg:w-72" aria-hidden="true" />
+            <Reveal onLoad delay={0.4} className="grid-12 mt-6 gap-y-6 lg:mt-8 lg:items-end">
+              <p className="col-span-12 max-w-[62ch] text-lead text-stone-50/85 lg:col-span-7">{s.lead}</p>
               <div className="col-span-12 flex items-center gap-3 lg:col-span-5 lg:justify-end">
                 <a className="btn btn-primary group flex-1 sm:flex-none" href="#kontakt">
                   {heroAction}
@@ -127,7 +131,7 @@ const ServicePage = async ({ params }: Params) => {
                   Pozovite {phones[0].label}
                 </a>
                 <a
-                  className="grid size-12 flex-none place-items-center border border-charcoal/30 transition-colors hover:border-charcoal active:scale-95 sm:hidden"
+                  className="grid size-12 flex-none place-items-center border border-stone-50/40 transition-colors hover:border-stone-50 active:scale-95 sm:hidden"
                   href={phones[0].href}
                 >
                   <Phone size={22} aria-hidden="true" />
@@ -138,6 +142,7 @@ const ServicePage = async ({ params }: Params) => {
             <HeroPhoto
               photo={s.hero}
               caption={s.heroCaption}
+              more={s.heroMore}
               sizes="(max-width: 1439px) 100vw, 1280px"
               priority
               bleed
@@ -159,7 +164,7 @@ const ServicePage = async ({ params }: Params) => {
                 ))}
               </div>
               <a className="link group mt-8" href="#radovi">
-                Pogledajte {photosCount(photoCount)} sa gradilišta
+                Pogledajte {photosCount(photoCount)}
                 <Arrow />
               </a>
             </div>
@@ -219,21 +224,6 @@ const ServicePage = async ({ params }: Params) => {
                 </div>
               ))}
             </dl>
-            {s.areaPhotos && (
-              <figure className="mt-12 lg:mt-16">
-                <figcaption className="mb-5 text-card font-medium">Primeri primene sistema</figcaption>
-                <ul className="grid grid-cols-2 gap-gutter sm:grid-cols-3 lg:grid-cols-6">
-                  {s.areaPhotos.map((p) => (
-                    <li key={p.src} className="grid gap-2">
-                      <div className="relative aspect-square overflow-hidden bg-stone-100">
-                        <Image src={p.src} alt={p.alt} fill sizes="(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 200px" className="object-cover" data-source="example" />
-                      </div>
-                      <span className="text-small text-charcoal-600">{p.caption}</span>
-                    </li>
-                  ))}
-                </ul>
-              </figure>
-            )}
           </div>
         </section>
 
@@ -242,10 +232,10 @@ const ServicePage = async ({ params }: Params) => {
           <div className="wrap">
             <div className="mb-head flex flex-wrap items-end justify-between gap-6">
               <div className="grid max-w-head gap-4">
-                <h2 id="radovi-h"><RevealText text="Fotografije sa naših gradilišta" /></h2>
+                <h2 id="radovi-h"><RevealText text="Fotografije" /></h2>
                 <p className="max-w-[60ch] text-lead">{s.galleryLead}</p>
                 <p className="text-charcoal-600">
-                  {projectsCount(projects.length)}, {photosCount(photoCount)}. Kliknite na fotografiju da je vidite u punoj veličini.
+                  {projects.length > 1 ? `${projectsCount(projects.length)}, ` : ""}{photosCount(photoCount)}. Kliknite na fotografiju da je vidite u punoj veličini.
                 </p>
               </div>
               <a className="link group" href={`/galerija#${encodeURIComponent(s.gallery)}`}>

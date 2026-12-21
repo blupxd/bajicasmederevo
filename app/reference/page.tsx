@@ -1,16 +1,15 @@
 import type { Metadata } from "next";
-import Arrow from "@/components/Arrow";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
 import Kontakt from "@/components/Kontakt";
 import Navbar from "@/components/Navbar";
-import { galleryGroups, siteUrl } from "@/constants";
-import { referenceHref, references } from "@/constants/references";
-import { RevealText } from "@/components/Reveal";
+import { siteUrl } from "@/constants";
+import { references } from "@/constants/references";
+import PageHead from "@/components/PageHead";
 
-const title = "Reference: objekti na kojima smo radili | Bajica Smederevo";
+const title = "Reference: za koga smo radili | Bajica Smederevo";
 const description =
-  "Spisak objekata na kojima smo radili: Smederevska tvrđava, Hram Svetog Đorđa, Železara Smederevo, Gimnazija i drugi.";
+  "Ustanove, firme i objekti za koje smo radili: Beli dvor, Akademija nauka, Institut Torlak, Hemofarm, Smederevska tvrđava i drugi.";
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -19,10 +18,8 @@ export const metadata: Metadata = {
   openGraph: { type: "website", url: "/reference", title, description, siteName: "Bajica Smederevo", locale: "sr_RS" },
 };
 
-const kind = (group?: string) => galleryGroups.find((g) => g.folder === group);
-
-// The whole reference list: a numbered row an object, the work done on it, the kind of work (its service
-// page), and the way to its photographs in the gallery
+// The reference list as the client gave it: one name a row, numbered, in his order, in three columns on a wide
+// screen. The photographs of the work live in the gallery.
 const Reference = () => (
   <>
     <JsonLd
@@ -33,7 +30,7 @@ const Reference = () => (
             "@type": "ItemList",
             name: "Reference",
             numberOfItems: references.length,
-            itemListElement: references.map((r, i) => ({ "@type": "ListItem", position: i + 1, name: `${r.name}: ${r.work}` })),
+            itemListElement: references.map((name, i) => ({ "@type": "ListItem", position: i + 1, name })),
           },
           {
             "@type": "BreadcrumbList",
@@ -46,57 +43,25 @@ const Reference = () => (
       }}
     />
     <Navbar base="/" page="reference" />
-    <main id="top" className="pt-nav">
-      <section className="section" aria-labelledby="reference-h">
+    <main id="top">
+      <PageHead id="reference-h" title="Reference">
+        <p className="text-lead">Ustanove, firme i objekti za koje smo radili, u Smederevu, Beogradu, Kovinu i širom Srbije.</p>
+      </PageHead>
+      <section className="section" aria-label="Spisak referenci">
         <div className="wrap">
-          <div className="section-head">
-            <h1 id="reference-h"><RevealText text="Reference" onLoad /></h1>
-            <p>
-              Objekti na kojima smo radili, od spomenika kulture do industrijskih pogona. Uz svaki je vrsta radova i put do fotografija sa
-              gradilišta.
-            </p>
-          </div>
-          <ol className="border-b border-charcoal/15">
-            {references.map((r, i) => {
-              const href = referenceHref(r);
-              const k = kind(r.group);
-              return (
-                <li key={r.name} className="grid-12 items-baseline gap-y-1 border-t border-charcoal/15 py-5 lg:py-6">
-                  <span className="col-span-2 text-small tabular-nums text-stone-500 sm:col-span-1" aria-hidden="true">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <div className="col-span-10 grid gap-1 sm:col-span-11 lg:col-span-5">
-                    <h2 className="text-h3">{r.name}</h2>
-                    <p className="text-charcoal-600">{r.work}</p>
-                  </div>
-                  <p className="col-span-10 col-start-3 sm:col-span-11 sm:col-start-2 lg:col-span-4 lg:col-start-7">
-                    {k && (
-                      <a
-                        className="inline-block py-1 text-charcoal-600 underline decoration-charcoal/25 underline-offset-4 transition-colors hover:text-charcoal hover:decoration-current"
-                        href={`/usluge/${k.service}`}
-                        aria-label={`${k.title}: usluga u okviru koje smo radili ${r.name}`}
-                      >
-                        {k.title}
-                      </a>
-                    )}
-                  </p>
-                  {href && (
-                    <a
-                      className="link group col-span-10 col-start-3 py-1 sm:col-span-11 sm:col-start-2 lg:col-span-2 lg:col-start-11 lg:justify-self-end"
-                      href={href}
-                      aria-label={`Fotografije: ${r.name}`}
-                    >
-                      Fotografije
-                      <Arrow />
-                    </a>
-                  )}
-                </li>
-              );
-            })}
+          <ol className="gap-x-gutter sm:columns-2 lg:columns-3">
+            {references.map((name, i) => (
+              <li key={name} className="flex break-inside-avoid items-baseline gap-4 border-t border-charcoal/15 py-3.5">
+                <span className="w-7 flex-none text-small tabular-nums text-stone-500" aria-hidden="true">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <span className="text-card">{name}</span>
+              </li>
+            ))}
           </ol>
         </div>
       </section>
-      <Kontakt title="Imate sličan objekat? Zatražite ponudu" />
+      <Kontakt title="Zatražite ponudu za vaš objekat" />
     </main>
     <Footer base="/" />
   </>

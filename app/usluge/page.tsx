@@ -4,6 +4,7 @@ import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
 import Kontakt from "@/components/Kontakt";
 import Navbar from "@/components/Navbar";
+import PageHead from "@/components/PageHead";
 import ServiceCards from "@/components/ServiceCards";
 import { siteUrl } from "@/constants";
 import { serviceHref, services, servicesHub } from "@/constants/services";
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
   openGraph: { type: "website", url: "/usluge", title, description, siteName: "Bajica Smederevo", locale: "sr_RS" },
 };
 
-// The services hub: the firm's general text on the left, the kinds of work it names on the right, then the
+// The services hub: the firm's general text, everything the three services cover ("Šta radimo"), then the
 // three service folders, each opening its page with the description and the photographs
 const Usluge = async () => {
   const counts = await photoCounts(services.map((s) => s.gallery));
@@ -46,36 +47,44 @@ const Usluge = async () => {
         }}
       />
       <Navbar base="/" page="usluge" />
-      <main id="top" className="pt-nav">
-        <section className="section" aria-labelledby="usluge-h">
-          <div className="wrap grid-12">
-            <div className="col-span-12 lg:col-span-7">
-              <h1 id="usluge-h" className="mb-6 lg:mb-8">
-                <RevealText text={servicesHub.title} onLoad />
-              </h1>
-              <div className="grid max-w-[64ch] gap-5">
-                <p className="text-lead">{servicesHub.paragraphs[0]}</p>
-                {servicesHub.paragraphs.slice(1).map((p) => (
-                  <p key={p.slice(0, 24)} className="text-charcoal-600">{p}</p>
-                ))}
-              </div>
+      <main id="top">
+        <PageHead id="usluge-h" title={servicesHub.title}>
+          <p className="text-lead text-stone-50">{servicesHub.paragraphs[0]}</p>
+          {servicesHub.paragraphs.slice(1).map((p) => (
+            <p key={p.slice(0, 24)}>{p}</p>
+          ))}
+        </PageHead>
+
+        {/* everything the three services cover, line by line, each list under its service (the client wants
+            every kind of work on this page, so people find it when they search) */}
+        <section className="section" aria-labelledby="radimo-h">
+          <div className="wrap">
+            <div className="section-head">
+              <h2 id="radimo-h"><RevealText text={servicesHub.listTitle} /></h2>
             </div>
-            <aside className="col-span-12 mt-6 bg-stone-100 p-6 lg:col-span-4 lg:col-start-9 lg:mt-0 lg:self-start lg:p-8" aria-labelledby="radimo-h">
-              <h2 id="radimo-h" className="mb-5 text-h3">{servicesHub.listTitle}</h2>
-              <ul className="squares grid gap-3">
-                {servicesHub.list.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </aside>
+            <div className="grid-12 gap-y-12">
+              {services.map((s) => (
+                <div key={s.slug} className="col-span-12 md:col-span-6 lg:col-span-4">
+                  <h3 className="border-t-2 border-charcoal pt-4 text-h3">
+                    <a className="underline decoration-charcoal/25 underline-offset-4 transition-colors hover:decoration-current" href={serviceHref(s)}>
+                      {s.title}
+                    </a>
+                  </h3>
+                  <ul className="squares mt-5 grid gap-3 [--row-pad:0px]">
+                    {s.scope.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
 
-        <section className="section pt-0 sm:pt-0 lg:pt-0" aria-labelledby="folderi-h">
-          <div className="wrap border-t border-charcoal/15 pt-12 lg:pt-16">
+        <section className="section bg-stone-100" aria-labelledby="folderi-h">
+          <div className="wrap">
             <div className="section-head">
               <h2 id="folderi-h"><RevealText text="Tri oblasti rada" /></h2>
-              <p>Izaberite uslugu da vidite šta obuhvata, gde je primenjujemo i fotografije sa naših gradilišta.</p>
             </div>
             <ServiceCards items={services} counts={counts} />
           </div>

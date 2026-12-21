@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Schibsted_Grotesk } from "next/font/google";
+import { Noto_Serif_Display, Schibsted_Grotesk } from "next/font/google";
 import CallButton from "@/components/CallButton";
 import JsonLd from "@/components/JsonLd";
 import { MotionRoot } from "@/components/Reveal";
@@ -14,9 +14,17 @@ const schibsted = Schibsted_Grotesk({
   display: "swap",
 });
 
+// the headlines: the serif of the client's Instagram posts
+const serif = Noto_Serif_Display({
+  subsets: ["latin", "latin-ext"],
+  weight: ["600"],
+  variable: "--font-serif",
+  display: "swap",
+});
+
 const title = "Bajica Smederevo | Građevinska firma, restauracija i podovi";
 const description =
-  "Porodična građevinska firma iz Smedereva od 1980. godine: restauracija nasleđa, građevinski radovi, epoksidni i mikrocementni podovi.";
+  "Porodična građevinska firma iz Smedereva od 1980-ih godina: restauracija nasleđa, građevinski radovi, epoksidni i mikrocementni podovi.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -60,7 +68,7 @@ const business = {
   url: `${siteUrl}/`,
   logo: `${siteUrl}/assets/logo.svg`,
   image: `${siteUrl}/opengraph-image.png`,
-  foundingDate: "1980",
+  foundingDate: "1980", // the client: "osnovani 1980-ih godina"
   slogan: "Oživljavamo istoriju, gradimo budućnost",
   email: contact.email,
   telephone: phones.map((p) => p.e164),
@@ -79,7 +87,7 @@ const business = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="sr" className={schibsted.variable} data-type="service">
+    <html lang="sr" className={`${schibsted.variable} ${serif.variable}`} data-type="service">
       <body>
         <JsonLd data={business} />
         <MotionRoot>

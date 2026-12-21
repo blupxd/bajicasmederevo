@@ -1,68 +1,113 @@
-// The reference list: the objects we worked on, each with the work done. Every row here comes from a project
-// folder in public/gallery (so each one has photographs behind it); add the client's further references as rows
-// without `projects`. The order here is also the order of projects inside each gallery group.
-
-const HG = "Restauracija i Očuvanje Kulturnog Nasleđa";
-const GG = "Građevinski Radovi za Industrijske i Poslovne Prostore";
-const EG = "Epoksidni i mikrocementni podovi";
-
-export type Reference = {
-  name: string;
-  work: string;
-  group?: string; // the gallery folder
-  projects?: string[]; // its project folders; the first one is where "Fotografije" leads
-};
-
-export const references: Reference[] = [
-  { name: "Smederevska tvrđava", work: "Sanacija Kule 9", group: HG, projects: ["Smederevska tvrđava - sanacija Tvrđava Kula 9"] },
-  {
-    name: "Hram Svetog Đorđa, Smederevo",
-    work: "Sanacija fasade i statička sanacija zvonika",
-    group: HG,
-    projects: ["Hram Svetog Đorđa - sanacija fasade", "Hram Svetog Đorđa - statička sanacija zvonika"],
-  },
-  { name: "Kapela Dine Mančića", work: "Sanacija kapele", group: HG, projects: ["Kapela Dine Mančića - sanacija"] },
-  { name: "Gimnazija Smederevo", work: "Sanacija fasade", group: HG, projects: ["Gimnazija Smederevo - sanacija fasade"] },
-  { name: "Zgrada u ulici Kralja Petra", work: "Sanacija fasade", group: HG, projects: ["Sanacija fasade Kralja Petra"] },
-  {
-    name: "Železara Smederevo",
-    work: "Sanacija bazena otpadnih voda",
-    group: GG,
-    projects: ["Železara Smederevo - sanacija bazena otpadnih voda"],
-  },
-  {
-    name: "Centar za kulturu Smederevo",
-    work: "Sanacija mermernih površina",
-    group: GG,
-    projects: ["Centar za kulturu Smederevo - sanacija mermernih površina"],
-  },
-  {
-    name: "Kalemegdan business centar",
-    work: "Restauracija teraco stepeništa",
-    group: GG,
-    projects: ["Kalemegdan business centar - restauracija teraco stepeništa"],
-  },
-  { name: "Bio Fil", work: "Sanacija teraco poda", group: GG, projects: ["Bio Fil - sanacija teraco poda"] },
-  { name: "Buda bar", work: "Izrada teraco poda", group: GG, projects: ["Buda bar - izrada teraco poda"] },
-  { name: "Meteh", work: "Sanacija epoksidnog poda", group: EG, projects: ["Meteh - Epoxy sanacija poda"] },
+// The reference list: the client's own list of institutions, firms and buildings he has worked for, in his order
+// (2026-12-21). Only spelling and Serbian letters are corrected; the names are his. The list stands on its own:
+// the projects with photographs live in the gallery (public/gallery), not here.
+export const references: string[] = [
+  "Gradska uprava Smederevo",
+  "Opštinska uprava Kovin",
+  "USSI Serbia – Smederevo",
+  "Porodilište Zdravstvenog centra „Sveti Luka“ – Smederevo",
+  "Akademija nauka – Beograd",
+  "Engleska ambasada – Beograd",
+  "Jutva silosi – Kovin",
+  "Srednja škola „Despot Đurađ“ – Smederevo",
+  "Dunav osiguranje",
+  "MUP – Smederevo",
+  "Osnovna škola „Jovan Jovanović Zmaj“ – Kovin",
+  "Osnovna škola „Đura Jakšić“ – Kovin",
+  "Institut Torlak – Beograd",
+  "Rumunska pravoslavna crkva Sv. proroka Ilije – Kovin",
+  "Specijalna neuropsihijatrijska bolnica – Kovin",
+  "RJ Fabrika vode – Kovin",
+  "JP Komunalac – Kovin",
+  "Kraljevski dvor (Beli dvor) Karađorđevića – Beograd",
+  "Mantacore – Beograd",
+  "NSZ filijala – Smederevo",
+  "Podunavski upravni okrug – Smederevo",
+  "Centar za kulturu – Smederevo",
+  "Credy banka – Smederevo",
+  "Komercijalna banka – Smederevo",
+  "NLB banka Beograd – Smederevo",
+  "Telekom Srbija – Smederevo",
+  "Motel Hamburg/Snoopy – Smederevo",
+  "Srednja tehnička škola – Smederevo",
+  "Srednja ekonomska škola – Smederevo",
+  "Lasta Beograd – Smederevo",
+  "MZ Carina – Smederevo",
+  "Televizija Smederevo",
+  "Muzej Smederevo",
+  "Radio Smederevo",
+  "Coca-S – Smederevo",
+  "Radio Lux – Smederevo",
+  "Crkva Svetog Đorđa – Smederevo",
+  "Crkva Svetog Luke – Smederevo",
+  "Buddha Bar – Beograd",
+  "Kalemegdan Business centar",
+  "Metech",
+  "Gimnazija – Smederevo",
+  "Tvrđava – Smederevo",
+  "Hemofarm",
+  "Trivit Group",
+  "Termoelektrana Kostolac",
+  "Harsco Metals",
+  "Osnovno javno tužilaštvo – Smederevo",
+  "Više javno tužilaštvo – Smederevo",
+  "West Pharmaceutical – Kovin",
+  "Tomy Trade",
+  "JKP Vodovod – Smederevo",
+  "SRSC Smederevo",
+  "Viši sud – Smederevo",
+  "JKP Toplifikacija – Požarevac",
+  "Elektrodistribucija – Smederevo",
+  "Muzička škola „Kosta Manojlović“",
+  "Vojvođanska banka",
+  "Coca-Cola Hellenic",
+  "Mercator centar – Beograd",
+  "Osnovna škola „Dr Jovan Cvijić“ – Smederevo",
+  "Crkvena opština Smederevo",
+  "Vila Breg – Vršac",
+  "JKP Zelenilo i groblja – Smederevo",
+  "Zavod za zaštitu spomenika – Valjevo",
+  "Milan Blagojević – Smederevo",
+  "Zavod za zaštitu spomenika – Pančevo",
+  "PKC Group",
+  "EM DIP Pro Team – Smederevo",
+  "Sportski centar Smederevo",
+  "Klinički centar – Beograd",
+  "Grapps – Smederevo",
+  "28. jun – Smederevo",
+  "ITG – Smederevo",
+  "Hipex – Smederevo",
+  "Globex Group – Smederevo",
+  "Sika – Beograd",
+  "Smurfit Westrock – Beograd",
 ];
 
 // A project folder's name as a heading: the client's folder names read "Objekat - radovi"
 const titles: Record<string, string> = {
   "Smederevska tvrđava - sanacija Tvrđava Kula 9": "Smederevska tvrđava: sanacija Kule 9",
   "Sanacija fasade Kralja Petra": "Sanacija fasade u ulici Kralja Petra",
-  "Izrada Epoxy poda": "Izrada epoksidnog poda",
-  "Meteh - Epoxy sanacija poda": "Meteh: sanacija epoksidnog poda",
+  "Metech - epoxy sanacija poda": "Metech: epoxy sanacija poda",
 };
 export const projectTitle = (folder: string) => titles[folder] ?? folder.replace(" - ", ": ");
 
-// Where a project sits in its group: the folders named here first, then the reference list's order, then the rest by name
-const first = ["Izrada epoksidnih i mikrocementnih podova", "Izrada Epoxy poda"];
-const order = [...first, ...references.flatMap((r) => r.projects ?? [])];
+// The order of the projects inside each gallery group; a folder not named here follows, by name
+const order = [
+  // heritage
+  "Smederevska tvrđava - sanacija Tvrđava Kula 9",
+  "Hram Svetog Đorđa - sanacija fasade",
+  "Hram Svetog Đorđa - statička sanacija zvonika",
+  "Kapela Dine Mančića - sanacija",
+  "Gimnazija Smederevo - sanacija fasade",
+  "Sanacija fasade Kralja Petra",
+  // industry and business premises
+  "Železara Smederevo - sanacija bazena otpadnih voda",
+  "Metech - epoxy sanacija poda",
+  "Centar za kulturu Smederevo - sanacija mermernih površina",
+  "Kalemegdan business centar - restauracija teraco stepeništa",
+  "Bio Fil - sanacija teraco poda",
+  "Buda bar - izrada teraco poda",
+];
 export const projectRank = (folder: string) => {
   const i = order.indexOf(folder);
   return i === -1 ? order.length : i;
 };
-
-// The gallery anchor of a reference's photographs
-export const referenceHref = (r: Reference) => (r.projects?.length ? `/galerija#${encodeURIComponent(r.projects[0])}` : undefined);

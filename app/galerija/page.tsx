@@ -9,7 +9,7 @@ import { allGroups } from "@/lib/gallery";
 
 const title = "Galerija radova | Bajica Smederevo";
 const description =
-  "Fotografije sa naših gradilišta: restauracija kulturnog nasleđa, građevinski radovi, epoksidni i mikrocementni podovi.";
+  "Fotografije naših radova: restauracija kulturnog nasleđa, građevinski radovi, epoksidni i mikrocementni podovi.";
 
 export const metadata: Metadata = {
   title: { absolute: title },

@@ -1,11 +1,12 @@
 "use client";
 import { useMemo } from "react";
-import { photosCount, projectsCount } from "@/lib/format";
+import { photosCount } from "@/lib/format";
 import Arrow from "./Arrow";
 import { encodeSrc } from "./Photo";
 import PhotoGrid, { type Tile } from "./PhotoGrid";
 import Viewer, { type Shot, useViewer } from "./Viewer";
 import { RevealText } from "@/components/Reveal";
+import PageHead from "./PageHead";
 
 type Project = { folder: string; title: string; photos: Tile[] };
 type Group = { folder: string; title: string; service?: string; projects: Project[] };
@@ -19,19 +20,17 @@ const Galerija = ({ groups }: { groups: Group[] }) => {
     [groups]
   );
   const viewer = useViewer(shots.length);
-  const projects = groups.reduce((n, g) => n + g.projects.length, 0);
   let n = 0;
 
   return (
-    <div className="pb-8 pt-[calc(var(--nav)+64px)] lg:pt-[calc(var(--nav)+96px)]">
+    <div className="pb-8">
+      <PageHead id="galerija-h" title="Galerija radova">
+        <p className="text-lead">
+          {photosCount(shots.length)}, po vrsti radova. Kliknite na fotografiju da je vidite u punoj veličini.
+        </p>
+      </PageHead>
       <div className="wrap">
-        <div className="grid max-w-head gap-4">
-          <h1><RevealText text="Galerija radova" onLoad /></h1>
-          <p className="text-lead">
-            {photosCount(shots.length)} sa {projectsCount(projects)}, po vrsti radova. Kliknite na fotografiju da je vidite u punoj veličini.
-          </p>
-        </div>
-        <nav className="mt-8 grid border-b border-charcoal/15 sm:grid-cols-3 sm:gap-x-gutter sm:border-b-0" aria-label="Vrste radova">
+        <nav className="mt-10 grid lg:mt-12 border-b border-charcoal/15 sm:grid-cols-3 sm:gap-x-gutter sm:border-b-0" aria-label="Vrste radova">
           {groups.map((g) => (
             <a
               key={g.folder}
@@ -66,10 +65,13 @@ const Galerija = ({ groups }: { groups: Group[] }) => {
                 n += p.photos.length;
                 return (
                   <article key={p.folder} id={p.folder} className="grid scroll-mt-nav gap-5">
-                    <div className="flex items-baseline justify-between gap-4 border-t border-charcoal/15 pt-4">
-                      <h3 className="text-card font-medium">{p.title}</h3>
-                      <span className="flex-none text-small text-stone-500">{photosCount(p.photos.length)}</span>
-                    </div>
+                    {/* a group of one folder (the floors) needs no second name */}
+                    {g.projects.length > 1 && (
+                      <div className="flex items-baseline justify-between gap-4 border-t border-charcoal/15 pt-4">
+                        <h3 className="text-card font-medium">{p.title}</h3>
+                        <span className="flex-none text-small text-stone-500">{photosCount(p.photos.length)}</span>
+                      </div>
+                    )}
                     <PhotoGrid tiles={p.photos} name={p.title} first={first} onOpen={viewer.setOpen} />
                   </article>
                 );

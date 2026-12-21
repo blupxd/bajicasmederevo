@@ -12,7 +12,7 @@ const CtaBand = ({ href = mainAction.href, line = "Imate objekat koji treba obno
         className="group mt-4 flex items-center justify-between gap-6 border-b-2 border-charcoal pb-6 transition-colors hover:border-charcoal/60 lg:pb-8"
         href={href}
       >
-        <span className="text-[clamp(44px,7vw+8px,120px)] leading-[0.95] tracking-[-0.045em]">
+        <span className="font-serif text-[clamp(40px,6.4vw+8px,108px)] font-semibold leading-[0.98]">
           <RevealText text={mainAction.label} stagger={0.08} />
         </span>
         <span

@@ -1,12 +1,12 @@
 // The three service pages (/usluge/<slug>), heritage first, as the client asked. "about", "kinds", "scope" and
 // "areas" are the client's own texts (his "O usluzi", "Šta obuhvata", "Oblasti primene"), kept as he wrote them.
 // The questions are answered from those same texts, nothing promised beyond them.
-import { E, G, H, type Caption, type Photo } from "./index";
+import { EP, G, H, type Caption, type Photo } from "./index";
 
 export type Service = {
   slug: string;
   name: string; // short name: the nav panel, the path line
-  short: string; // one line under the name in the nav panel and on the cards
+  short: string; // one line under the name: in small type under the h1, in the nav panel and on the cards
   footerName: string; // the footer's link: worded apart from the nav's, so no anchor text repeats
   title: string; // the h1 and the cards
   metaTitle: string; // under 60 characters, the brand included
@@ -17,14 +17,14 @@ export type Service = {
   kinds?: { name: string; text: string }[]; // the kinds of floor (the epoxy page only)
   scope: string[];
   areas: { name: string; text: string }[];
-  // photographs that show where a system is used; not from our own sites, so they stay out of the gallery
-  areaPhotos?: { src: string; alt: string; caption: string }[];
   gallery: string; // the folder under public/gallery whose projects the page shows
   galleryLead: string;
   hero: Photo;
   heroCaption: Caption; // the job the hero photograph shows
+  heroMore?: { photo: Photo; caption: Caption }[]; // further hero photographs: the hero turns through them
   aboutPhoto: Photo;
   cardPhoto: Photo; // the folder card: home, hub, nav panel, "other services"
+  cardMore?: Photo[]; // further card photographs: the card turns through them
   faq: { q: string; a: string }[];
 };
 
@@ -41,10 +41,10 @@ const offer = {
 export const services: Service[] = [
   {
     slug: "restauracija-kulturnog-nasledja",
-    name: "Restauracija nasleđa",
+    name: "Restauracija kulturnog nasleđa",
     short: "Crkve, tvrđave, fasade i spomenici",
-    footerName: "Restauracija kulturnog nasleđa",
-    title: "Restauracija i očuvanje kulturnog nasleđa",
+    footerName: "Restauracija i obnova nasleđa",
+    title: "Restauracija kulturnog nasleđa",
     metaTitle: "Restauracija kulturnog nasleđa i fasada | Bajica Smederevo",
     metaDescription:
       "Restauracija, sanacija i obnova crkava, tvrđava, fasada i spomenika, prema uslovima zavoda za zaštitu spomenika kulture.",
@@ -83,7 +83,7 @@ export const services: Service[] = [
     ],
     gallery: "Restauracija i Očuvanje Kulturnog Nasleđa",
     galleryLead:
-      "Fotografije sa sanacije Kule 9 Smederevske tvrđave, fasade i zvonika Hrama Svetog Đorđa, kapele Dine Mančića i fasada starih gradskih zgrada.",
+      "Sanacija Kule 9 Smederevske tvrđave, fasade i zvonika Hrama Svetog Đorđa, kapele Dine Mančića i fasada starih gradskih zgrada.",
     hero: {
       src: `${H}/Smederevska tvrđava - sanacija Tvrđava Kula 9/SAJT 2.webp`,
       alt: "Radnici na skeli uz kamene zidove Kule 9 Smederevske tvrđave",
@@ -179,7 +179,7 @@ export const services: Service[] = [
     ],
     gallery: "Građevinski Radovi za Industrijske i Poslovne Prostore",
     galleryLead:
-      "Fotografije sa sanacije bazena otpadnih voda u Železari Smederevo, izrade i sanacije teraco podova i stepeništa i obnove mermernih površina.",
+      "Sanacija bazena otpadnih voda u Železari Smederevo, epoxy sanacija betonskog poda u Metechu, izrada i sanacija teraco podova i stepeništa i obnova mermernih površina.",
     hero: {
       src: `${G}/Železara Smederevo - sanacija bazena otpadnih voda/SDC13703.webp`,
       alt: "Radnici premazuju zid bazena otpadnih voda u Železari Smederevo",
@@ -209,8 +209,8 @@ export const services: Service[] = [
   },
   {
     slug: "epoksidni-i-mikrocementni-podovi",
-    name: "Epoksidni podovi",
-    short: "Industrijski i dekorativni, mikrocement",
+    name: "Epoksidni i mikrocementni podovi",
+    short: "Industrijski i dekorativni epoksidni i mikrocementni podovi",
     footerName: "Epoksidni podovi i mikrocement",
     title: "Epoksidni i mikrocementni podovi",
     metaTitle: "Epoksidni i mikrocementni podovi | Bajica Smederevo",
@@ -226,7 +226,8 @@ export const services: Service[] = [
       "podovi bez fuga",
       "Smederevo",
     ],
-    lead: "Industrijski i dekorativni epoksidni podovi i dekorativni mikrocementni podovi, za unutrašnje i spoljašnje površine.",
+    // the small line under the name already names the floors: the lead says where they go and how the system is chosen
+    lead: "Za unutrašnje i spoljašnje površine, sa sistemom koji biramo prema nameni prostora, stanju podloge i uslovima korišćenja.",
     about: [
       "Bajica izvodi industrijske i dekorativne epoksidne podove, kao i dekorativne mikrocementne podove. Epoksidni podovi spadaju među najkvalitetnija podna rešenja za industrijske i dekorativne prostore.",
       "Radimo sa vrhunskim materijalima, uključujući sisteme Elite Crete Systems, a sistem biramo prema nameni prostora, stanju podloge i uslovima korišćenja.",
@@ -274,33 +275,45 @@ export const services: Service[] = [
       },
       { name: "Spoljašnje površine", text: "Terase, balkoni, ulazni platoi, spoljašnja stepeništa i bašte ugostiteljskih objekata" },
     ],
-    areaPhotos: [
-      { src: "/assets/primena/proizvodna-hala.webp", alt: "Svetlosivi epoksidni pod u proizvodnoj hali", caption: "Proizvodna hala" },
-      { src: "/assets/primena/hangar.webp", alt: "Sjajan epoksidni pod u hangaru sa avionom", caption: "Hangar" },
-      { src: "/assets/primena/garderoba.webp", alt: "Epoksidni pod sa čipsom u garderobi", caption: "Garderoba" },
-      { src: "/assets/primena/salon.webp", alt: "Dekorativni pod sa mermernim efektom u frizerskom salonu", caption: "Salon lepote" },
-      { src: "/assets/primena/hol.webp", alt: "Pod bez fuga u holu poslovnog objekta", caption: "Hol i recepcija" },
-      { src: "/assets/primena/terasa.webp", alt: "Dekorativna podna obloga na natkrivenoj terasi", caption: "Terasa" },
-    ],
     gallery: "Epoksidni i mikrocementni podovi",
     galleryLead:
-      "Fotografije sa izrade dekorativnih i industrijskih epoksidnih podova i mikrocementa: priprema podloge, nanošenje slojeva i završen pod.",
+      "Dekorativni i industrijski epoksidni podovi i mikrocement: priprema podloge, nanošenje slojeva i završen pod.",
     hero: {
-      src: `${E}/Izrada epoksidnih i mikrocementnih podova/01-dekorativni-epoksidni-pod.webp`,
-      alt: "Dekorativni epoksidni pod sa mermernim efektom i visokim sjajem",
+      src: `${EP}/01-dekorativni-epoksidni-pod.webp`,
+      alt: "Dekorativni epoxy pod visokog sjaja",
       pos: "50% 72%",
     },
-    heroCaption: { name: "Dekorativni epoksidni pod", work: "mermerni efekat" },
+    heroCaption: { name: "Dekorativni epoxy pod" },
+    // the client asked for the floors' big photograph and card to turn through several
+    heroMore: [
+      {
+        photo: { src: `${EP}/02-dekorativni-pod-salon.webp`, alt: "Dekorativni epoxy pod u salonu", pos: "50% 60%" },
+        caption: { name: "Dekorativni epoxy pod" },
+      },
+      {
+        photo: { src: `${EP}/04-pod-proizvodna-hala.webp`, alt: "Svetlosivi industrijski epoxy pod u proizvodnoj hali", pos: "50% 60%" },
+        caption: { name: "Industrijski epoxy pod" },
+      },
+      {
+        photo: { src: `${EP}/12-pod-hangar.webp`, alt: "Sjajan industrijski epoxy pod u hangaru", pos: "50% 55%" },
+        caption: { name: "Industrijski epoxy pod" },
+      },
+    ],
     aboutPhoto: {
-      src: `${E}/Izrada epoksidnih i mikrocementnih podova/02-nanosenje-zavrsnog-sloja.webp`,
+      src: `${EP}/09-nanosenje-zavrsnog-sloja.webp`,
       alt: "Majstor valjkom nanosi završni sloj sivog epoksidnog poda",
       pos: "50% 8%",
     },
     cardPhoto: {
-      src: `${E}/Izrada epoksidnih i mikrocementnih podova/04-posipanje-cipsa.webp`,
+      src: `${EP}/03-posipanje-cipsa.webp`,
       alt: "Majstor posipa dekorativni čips po svežem epoksidnom podu",
       pos: "50% 35%",
     },
+    cardMore: [
+      { src: `${EP}/02-dekorativni-pod-salon.webp`, alt: "Dekorativni epoxy pod u salonu" },
+      { src: `${EP}/10-pod-garderoba.webp`, alt: "Epoxy pod sa čipsom u garderobi" },
+      { src: `${EP}/01-dekorativni-epoksidni-pod.webp`, alt: "Dekorativni epoxy pod visokog sjaja", pos: "50% 72%" },
+    ],
     faq: [
       {
         q: "Kako birate sistem poda?",
@@ -323,23 +336,13 @@ export const services: Service[] = [
 export const serviceBySlug = (slug: string) => services.find((s) => s.slug === slug);
 export const serviceHref = (s: Service) => `/usluge/${s.slug}`;
 
-// The hub (/usluge): the client's general text, then the kinds of work named in it
+// The hub (/usluge): the client's general text; under it, "Šta radimo" lists every line of the three services'
+// "Šta obuhvata" (the client wants all of them on the page, for search)
 export const servicesHub = {
   title: "Usluge",
   paragraphs: [
-    "Bajica je porodična građevinska firma iz Smedereva koja od 1980. godine izvodi sve vrste građevinskih radova na stambenim, poslovnim, industrijskim i javnim objektima. Gradimo nove objekte, a postojeće adaptiramo, saniramo i obnavljamo. Izvodimo i fasaderske, podopolagačke i druge završne radove, kao samostalne poslove ili u sklopu kompletne izgradnje i renoviranja.",
+    "Bajica je porodična građevinska firma iz Smedereva koja od 1980-ih godina izvodi sve vrste građevinskih radova na stambenim, poslovnim, industrijskim i javnim objektima. Gradimo nove objekte, a postojeće adaptiramo, saniramo i obnavljamo. Izvodimo i fasaderske, podopolagačke i druge završne radove, kao samostalne poslove ili u sklopu kompletne izgradnje i renoviranja.",
     "Posebno iskustvo imamo u restauraciji i obnovi objekata pod zaštitom, gde radove izvodimo u skladu sa uslovima nadležnog zavoda za zaštitu spomenika kulture. U industrijskim i poslovnim objektima izvodimo građevinske radove, sanacije i renoviranja, uz planiranje radova prema načinu na koji se prostor koristi. Izrađujemo i industrijske i dekorativne epoksidne podove, kao i dekorativne mikrocementne podove.",
   ],
   listTitle: "Šta radimo",
-  list: [
-    "Izgradnja novih objekata",
-    "Adaptacija, sanacija i obnova postojećih objekata",
-    "Restauracija i obnova objekata pod zaštitom",
-    "Građevinski radovi u industrijskim i poslovnim objektima",
-    "Renoviranje stanova i stambenih prostora",
-    "Fasaderski radovi",
-    "Podopolagački i drugi završni radovi",
-    "Industrijski i dekorativni epoksidni podovi",
-    "Dekorativni mikrocementni podovi",
-  ],
 };

@@ -16,7 +16,7 @@ const barLink =
 
 // A word in the phone sheet
 const sheetLink =
-  "flex flex-1 items-baseline gap-4 py-3.5 text-[clamp(28px,7vw,44px)] leading-none tracking-[-0.035em] aria-[current=page]:text-green-500";
+  "flex flex-1 items-baseline gap-4 py-3.5 font-serif text-[clamp(28px,7vw,44px)] font-semibold leading-none aria-[current=page]:text-green-500";
 
 // The sheet's items come in one after another once the sheet has opened, and leave together
 const enter = (i: number) => ({
@@ -25,7 +25,7 @@ const enter = (i: number) => ({
   exit: { opacity: 0, transition: { duration: 0.15 } },
 });
 
-// A slim bar: the small logo left, the words in the middle, the phone and the main action right. The bar slides
+// A slim charcoal bar (the ground of the heroes and of the client's posts): the small logo left, the words in the middle, the phone and the main action right. The bar slides
 // away while the page scrolls down and comes back on the first scroll up; a green line under it fills with the
 // reading position. "Usluge" opens a panel: the three services in large type, and the photograph of the one
 // under the pointer. Under 1024 a labelled menu button opens a charcoal sheet over the page.
@@ -33,12 +33,14 @@ type Props = {
   base?: "" | "/"; // "" on the home page (its links scroll), "/" elsewhere
   page?: "usluge" | "galerija" | "reference";
   action?: string; // where "Kontakt" and the main button go: the page's own contact section, else the home page's
+  heroLogo?: boolean; // the page's hero shows the logo large (home): the bar's small one waits until it scrolls away
 };
 
-const Navbar = ({ base = "", page, action = "#kontakt" }: Props) => {
+const Navbar = ({ base = "", page, action = "#kontakt", heroLogo }: Props) => {
   const [open, setOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
+  const [atTop, setAtTop] = useState(true); // still within the hero's logo
   const [preview, setPreview] = useState(0); // the service whose photograph the panel shows
   const progress = useRef<HTMLDivElement>(null);
 
@@ -61,6 +63,7 @@ const Navbar = ({ base = "", page, action = "#kontakt" }: Props) => {
         last = y;
       }
       if (y < 120) setHidden(false);
+      setAtTop(y < 160);
       const max = document.documentElement.scrollHeight - window.innerHeight;
       progress.current?.style.setProperty("transform", `scaleX(${max > 0 ? Math.min(y / max, 1) : 0})`);
     };
@@ -96,7 +99,7 @@ const Navbar = ({ base = "", page, action = "#kontakt" }: Props) => {
       <header
         className={`fixed inset-x-0 top-0 z-50 h-nav border-b transition-[transform,background-color,border-color] duration-300 ease-out
         focus-within:translate-y-0 motion-reduce:transition-none
-        ${open ? "border-stone-50/15 bg-charcoal text-stone-50" : "border-charcoal/10 bg-stone-50"}
+        bg-charcoal text-stone-50 ${open || (heroLogo && atTop) ? "border-transparent" : "border-stone-50/10"}
         ${hidden && !open ? "-translate-y-full" : "translate-y-0"}`}
       >
         <div className="wrap flex h-full items-center gap-6">
@@ -110,11 +113,13 @@ const Navbar = ({ base = "", page, action = "#kontakt" }: Props) => {
           <a className="flex-none" href={base ? "/" : "#top"} aria-label="Bajica Smederevo, početna" onClick={close}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={open ? "/assets/logo-horizontal-light.svg" : "/assets/logo-horizontal.svg"}
+              src="/assets/logo-horizontal-light.svg"
               alt="Bajica Smederevo"
               width={254}
               height={40}
-              className="h-[26px] w-auto lg:h-7 xl:h-[30px]"
+              className={`h-[26px] w-auto transition-[opacity,transform] duration-300 ease-out motion-reduce:transition-none lg:h-7 xl:h-[30px] ${
+                heroLogo && atTop && !open ? "-translate-y-1 opacity-0" : "opacity-100"
+              }`}
             />
           </a>
 
@@ -132,37 +137,37 @@ const Navbar = ({ base = "", page, action = "#kontakt" }: Props) => {
               {/* the services panel: opens after 150ms of hover intent, or on keyboard focus. The three services
                   in large type on columns 1-7; on columns 8-12 the photograph of the one under the pointer */}
               <div
-                className="invisible absolute inset-x-0 top-full -translate-y-1.5 border-b border-t border-charcoal/10 bg-stone-50 pb-10 pt-8 opacity-0
+                className="invisible absolute inset-x-0 top-full -translate-y-1.5 border-b border-t border-stone-50/10 bg-charcoal pb-10 pt-8 opacity-0
                 transition-[opacity,transform,visibility] duration-150 ease-out
                 group-focus-within/usluge:visible group-focus-within/usluge:translate-y-0 group-focus-within/usluge:opacity-100
                 group-hover/usluge:visible group-hover/usluge:translate-y-0 group-hover/usluge:opacity-100 group-hover/usluge:delay-150"
               >
                 <div className="wrap grid-12">
                   <div className="col-span-7 flex flex-col">
-                    <ul className="border-t border-charcoal/10">
+                    <ul className="border-t border-stone-50/15">
                       {services.map((s, i) => (
-                        <li key={s.slug} className="border-b border-charcoal/10">
+                        <li key={s.slug} className="border-b border-stone-50/15">
                           <a
                             className="group flex items-center gap-6 py-5 outline-offset-[-2px]"
                             href={serviceHref(s)}
                             onMouseEnter={() => setPreview(i)}
                             onFocus={() => setPreview(i)}
                           >
-                            <span className="text-[clamp(28px,2.6vw,38px)] leading-[1.1] tracking-[-0.035em] transition-colors group-hover:text-green-700 group-focus-visible:text-green-700">
+                            <span className="font-serif text-[clamp(26px,2.3vw,34px)] font-semibold leading-[1.1] transition-colors group-hover:text-green-500 group-focus-visible:text-green-500">
                               {s.name}
                             </span>
-                            <span className="ml-auto text-right text-small text-charcoal-600">{s.short}</span>
+                            <span className="ml-auto max-w-[30ch] text-right text-small text-stone-50/75">{s.short}</span>
                             <Arrow size={20} />
                           </a>
                         </li>
                       ))}
                     </ul>
-                    <a className="link group mt-auto self-start pt-6" href="/usluge">
+                    <a className="link group mt-auto self-start pt-6 text-green-300 decoration-green-300/40" href="/usluge">
                       Pregled svih usluga
                       <Arrow />
                     </a>
                   </div>
-                  <div className="relative col-span-5 min-h-[300px] overflow-hidden bg-stone-100">
+                  <div className="relative col-span-5 min-h-[300px] overflow-hidden bg-charcoal-700">
                     {services.map((s, i) => (
                       <Photo
                         key={s.slug}
@@ -184,7 +189,7 @@ const Navbar = ({ base = "", page, action = "#kontakt" }: Props) => {
 
           <div className="ml-auto hidden items-center gap-4 lg:flex">
             <a className={`${barLink} gap-2 px-2 tabular-nums after:inset-x-2 max-xl:hidden`} href={contact.phoneHref}>
-              <Phone size={16} className="text-green-700" aria-hidden="true" />
+              <Phone size={16} className="text-green-500" aria-hidden="true" />
               {contact.phone}
             </a>
             <a className="btn btn-primary h-10 px-5 text-[15px]" href={action}>
