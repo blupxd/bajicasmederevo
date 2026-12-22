@@ -54,7 +54,7 @@ export const hero = {
     },
     {
       photo: {
-        src: `${EP}/09-nanosenje-zavrsnog-sloja.webp`,
+        src: `${EP}/11-nanosenje-zavrsnog-sloja.webp`,
         alt: "Majstor valjkom nanosi završni sloj sivog epoksidnog poda",
         pos: "50% 48%",
       } as Photo,
@@ -99,6 +99,8 @@ export const strip: Photo[] = [
   { src: `${G}/Kalemegdan business centar - restauracija teraco stepeništa/2.webp`, alt: "Majstori restauriraju teraco stepenište" },
   { src: `${H}/Hram Svetog Đorđa - sanacija fasade/SAJT 1.webp`, alt: "Hram Svetog Đorđa pod skelom tokom sanacije fasade" },
   { src: `${G}/Metech - epoxy sanacija poda/IMG_5082.webp`, alt: "Priprema betonskog poda za epoxy sanaciju u Metechu" },
+  { src: `${G}/Industrijsko postrojenje - građevinski i skelarski radovi/04-skela-uz-postrojenje.webp`, alt: "Skela uz postrojenje tokom građevinskih radova" },
+  { src: `${G}/Poslovni objekat - radovi na fasadi/01-radovi-na-fasadi.webp`, alt: "Radovi na fasadi poslovnog objekta sa radne platforme" },
   { src: `${H}/Sanacija fasade Kralja Petra/SAJT 1.webp`, alt: "Obnovljena fasada zgrade u ulici Kralja Petra" },
   { src: `${H}/Kapela Dine Mančića - sanacija/2019_11_04_15_35_IMG_1740.webp`, alt: "Majstori na skeli oko kapele Dine Mančića" },
 ];

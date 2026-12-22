@@ -179,7 +179,7 @@ export const services: Service[] = [
     ],
     gallery: "Građevinski Radovi za Industrijske i Poslovne Prostore",
     galleryLead:
-      "Sanacija bazena otpadnih voda u Železari Smederevo, epoxy sanacija betonskog poda u Metechu, izrada i sanacija teraco podova i stepeništa i obnova mermernih površina.",
+      "Sanacija bazena otpadnih voda u Železari Smederevo, epoxy sanacija betonskog poda u Metechu, radovi i skele u industrijskom postrojenju, fasada poslovnog objekta, zidarski radovi, teraco podovi i stepeništa i obnova mermernih površina.",
     hero: {
       src: `${G}/Železara Smederevo - sanacija bazena otpadnih voda/SDC13703.webp`,
       alt: "Radnici premazuju zid bazena otpadnih voda u Železari Smederevo",
@@ -287,6 +287,10 @@ export const services: Service[] = [
     // the client asked for the floors' big photograph and card to turn through several
     heroMore: [
       {
+        photo: { src: `${EP}/12-zavrsen-epoxy-pod-hala.webp`, alt: "Završen sjajni epoxy pod u novoj hali", pos: "50% 70%" },
+        caption: { name: "Industrijski epoxy pod" },
+      },
+      {
         photo: { src: `${EP}/02-dekorativni-pod-salon.webp`, alt: "Dekorativni epoxy pod u salonu", pos: "50% 60%" },
         caption: { name: "Dekorativni epoxy pod" },
       },
@@ -295,12 +299,12 @@ export const services: Service[] = [
         caption: { name: "Industrijski epoxy pod" },
       },
       {
-        photo: { src: `${EP}/12-pod-hangar.webp`, alt: "Sjajan industrijski epoxy pod u hangaru", pos: "50% 55%" },
+        photo: { src: `${EP}/16-pod-hangar.webp`, alt: "Sjajan industrijski epoxy pod u hangaru", pos: "50% 55%" },
         caption: { name: "Industrijski epoxy pod" },
       },
     ],
     aboutPhoto: {
-      src: `${EP}/09-nanosenje-zavrsnog-sloja.webp`,
+      src: `${EP}/11-nanosenje-zavrsnog-sloja.webp`,
       alt: "Majstor valjkom nanosi završni sloj sivog epoksidnog poda",
       pos: "50% 8%",
     },
@@ -311,7 +315,7 @@ export const services: Service[] = [
     },
     cardMore: [
       { src: `${EP}/02-dekorativni-pod-salon.webp`, alt: "Dekorativni epoxy pod u salonu" },
-      { src: `${EP}/10-pod-garderoba.webp`, alt: "Epoxy pod sa čipsom u garderobi" },
+      { src: `${EP}/13-pod-garderoba.webp`, alt: "Epoxy pod sa čipsom u garderobi" },
       { src: `${EP}/01-dekorativni-epoksidni-pod.webp`, alt: "Dekorativni epoxy pod visokog sjaja", pos: "50% 72%" },
     ],
     faq: [

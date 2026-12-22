@@ -57,8 +57,9 @@ The audience includes older people: plain words, large type, underlined links, p
 - **Photos:** all WebP in `public/gallery` (converted from the JPGs in git history; long edge ≤ 3200px).
   Outside the gallery: `public/assets/hero-kula-9.webp` (the gallery's Kula 9 "SAJT 3" cut above the site fence).
   The floors are one folder (`EP` in constants: `Epoksidni i mikrocementni podovi/Epoksidni i mikrocementni
-  podovi`), 17 photographs mixed as the client asked: his training photos (the 01-08 set), the "Izrada Epoxy poda"
-  job, and the six catalogue pictures he sent (`*-pod-salon`, `-proizvodna-hala`, `-hol`, `-garderoba`, `-hangar`,
+  podovi`), 24 photographs mixed as the client asked: his training photos, the "Izrada Epoxy poda" job, the seven
+  from his 2026-12-21 zip (grinding in a new hall, the finished hall floor `12-zavrsen-epoxy-pod-hala`, an
+  electrical room), and the six catalogue pictures he sent (`*-pod-salon`, `-proizvodna-hala`, `-hol`, `-garderoba`, `-hangar`,
   `-terasa`), no captions on them. Rights to those six are still his to confirm. Metech moved to the industry
   folder ("Metech - epoxy sanacija poda"). Never write "sa naših gradilišta" (the epoxy photos are from a
   training, not a site): the gallery section is just "Fotografije".
@@ -86,7 +87,7 @@ The audience includes older people: plain words, large type, underlined links, p
   each folder is one compact row, a small photograph beside the words, so the three fit one screen).
 - `app/usluge/page.tsx` (general text; "Šta radimo": every `scope` line of the three services, under each
   service's name, which the client wants on the page for search; three folders) and `app/usluge/[slug]/page.tsx` (static, one
-  per service, laid out like imperium-clean's): hero, O usluzi, Šta obuhvata, Oblasti primene, Fotografije sa
+  per service, laid out like imperium-clean's): hero, O usluzi, Šta obuhvata, Oblasti primene,
   Fotografije (WorkGallery; a group of one folder shows no folder name), CtaBand, Česta pitanja, Ostale usluge, Kontakt. JSON-LD: Service,
   BreadcrumbList, FAQPage. Every page sets its own title, description and canonical.
 - `app/reference/page.tsx`: the client's list, numbered, in columns (no projects, no links).
@@ -120,8 +121,12 @@ look (charcoal heads, serif capitals, green lines and rule, charcoal bar); the o
 `tsc`, `next lint` and `npm run build` pass; checked by eye at 360, 390, 768, 1024, 1440 and 1920 (no sideways
 scroll), the services panel and the phone sheet in headless Edge.
 
-Open: more photographs for the industry and floors folders (the client sent them on Viber and Gmail to the
-user; not here yet); the three steps have no pictures yet (slots `steps[].photo`, `public/assets/koraci/`;
+2026-12-22: the client's two new zips (from `app/`, see .gitignore) went into the gallery: seven photographs into
+the floors folder (renumbered 01-24, mixed), nine into three new industry folders named by what they show
+("Industrijsko postrojenje - građevinski i skelarski radovi", "Poslovni objekat - radovi na fasadi", "Zidarski
+radovi - kameni i blok zidovi"): the client may want the real object names there.
+
+Open: the three steps have no pictures yet (slots `steps[].photo`, `public/assets/koraci/`;
 Higgsfield is not to be used); rights to the six catalogue floor pictures; the domain (www or not). The client
 asked about a "Zatražite procenu radova" form with photo upload: not built, waiting for the user's decision.
 
