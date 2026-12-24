@@ -57,8 +57,8 @@ The audience includes older people: plain words, large type, underlined links, p
 - **Photos:** all WebP in `public/gallery` (converted from the JPGs in git history; long edge ≤ 3200px).
   Outside the gallery: `public/assets/hero-kula-9.webp` (the gallery's Kula 9 "SAJT 3" cut above the site fence).
   The floors are one folder (`EP` in constants: `Epoksidni i mikrocementni podovi/Epoksidni i mikrocementni
-  podovi`), 24 photographs mixed as the client asked: his training photos, the "Izrada Epoxy poda" job, the seven
-  from his 2026-12-21 zip (grinding in a new hall, the finished hall floor `12-zavrsen-epoxy-pod-hala`, an
+  podovi`), 22 photographs mixed as the client asked: his training photos, the "Izrada Epoxy poda" job, the seven
+  from his 2026-12-21 zip less the two now under "Brušenje betona" (grinding in a new hall, the finished hall floor `12-zavrsen-epoxy-pod-hala`, an
   electrical room), and the six catalogue pictures he sent (`*-pod-salon`, `-proizvodna-hala`, `-hol`, `-garderoba`, `-hangar`,
   `-terasa`), no captions on them. Rights to those six are still his to confirm. Metech moved to the industry
   folder ("Metech - epoxy sanacija poda"). Never write "sa naših gradilišta" (the epoxy photos are from a
@@ -122,9 +122,11 @@ look (charcoal heads, serif capitals, green lines and rule, charcoal bar); the o
 scroll), the services panel and the phone sheet in headless Edge.
 
 2026-12-22: the client's two new zips (from `app/`, see .gitignore) went into the gallery: seven photographs into
-the floors folder (renumbered 01-24, mixed), nine into three new industry folders named by what they show
-("Industrijsko postrojenje - građevinski i skelarski radovi", "Poslovni objekat - radovi na fasadi", "Zidarski
-radovi - kameni i blok zidovi"): the client may want the real object names there.
+the floors folder (renumbered 01-24, mixed), nine into new industry folders. 2026-12-24, the client's names: "Smurfit
+Westrock - radovi na sanaciji kotla", "Poslovni objekat - sanacija korozije i farbanje fasade (sendvič panela)",
+and "Brušenje betona" (two photographs moved out of the floors folder, so its numbers skip 15 and 20);
+"Zidarski radovi - kameni i blok zidovi" is still named by what it shows. "Elite Crete Systems" is removed from
+the floors' text at his request.
 
 Open: the three steps have no pictures yet (slots `steps[].photo`, `public/assets/koraci/`;
 Higgsfield is not to be used); rights to the six catalogue floor pictures; the domain (www or not). The client

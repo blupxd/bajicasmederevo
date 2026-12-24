@@ -102,8 +102,9 @@ const order = [
   // industry and business premises
   "Železara Smederevo - sanacija bazena otpadnih voda",
   "Metech - epoxy sanacija poda",
-  "Industrijsko postrojenje - građevinski i skelarski radovi",
-  "Poslovni objekat - radovi na fasadi",
+  "Smurfit Westrock - radovi na sanaciji kotla",
+  "Poslovni objekat - sanacija korozije i farbanje fasade (sendvič panela)",
+  "Brušenje betona",
   "Zidarski radovi - kameni i blok zidovi",
   "Centar za kulturu Smederevo - sanacija mermernih površina",
   "Kalemegdan business centar - restauracija teraco stepeništa",

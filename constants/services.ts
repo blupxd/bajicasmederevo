@@ -179,7 +179,7 @@ export const services: Service[] = [
     ],
     gallery: "Građevinski Radovi za Industrijske i Poslovne Prostore",
     galleryLead:
-      "Sanacija bazena otpadnih voda u Železari Smederevo, epoxy sanacija betonskog poda u Metechu, radovi i skele u industrijskom postrojenju, fasada poslovnog objekta, zidarski radovi, teraco podovi i stepeništa i obnova mermernih površina.",
+      "Sanacija bazena otpadnih voda u Železari Smederevo, epoxy sanacija betonskog poda u Metechu, sanacija kotla u Smurfit Westrocku, sanacija korozije i farbanje fasade od sendvič panela, brušenje betona, zidarski radovi, teraco podovi i stepeništa i obnova mermernih površina.",
     hero: {
       src: `${G}/Železara Smederevo - sanacija bazena otpadnih voda/SDC13703.webp`,
       alt: "Radnici premazuju zid bazena otpadnih voda u Železari Smederevo",
@@ -230,7 +230,7 @@ export const services: Service[] = [
     lead: "Za unutrašnje i spoljašnje površine, sa sistemom koji biramo prema nameni prostora, stanju podloge i uslovima korišćenja.",
     about: [
       "Bajica izvodi industrijske i dekorativne epoksidne podove, kao i dekorativne mikrocementne podove. Epoksidni podovi spadaju među najkvalitetnija podna rešenja za industrijske i dekorativne prostore.",
-      "Radimo sa vrhunskim materijalima, uključujući sisteme Elite Crete Systems, a sistem biramo prema nameni prostora, stanju podloge i uslovima korišćenja.",
+      "Radimo sa vrhunskim materijalima, a sistem biramo prema nameni prostora, stanju podloge i uslovima korišćenja.",
     ],
     kinds: [
       {
