@@ -41,3 +41,6 @@ shots/
 
 # files the client sent (already unpacked into public/)
 wetransfer_*.zip
+
+# smaller copies of the photographs, made before each build (scripts/resize-images.mjs)
+/public/img/

@@ -64,7 +64,10 @@ The audience includes older people: plain words, large type, underlined links, p
   folder ("Metech - epoxy sanacija poda"). Never write "sa naših gradilišta" (the epoxy photos are from a
   training, not a site): the gallery section is just "Fotografije".
   Paths have spaces and Serbian letters: `Photo`/`encodeSrc` percent-encode them, or next/image 400s.
-  Big frames use `quality={85}` and the 3000px+ originals; `sharp` is a dependency for next/image.
+  No Vercel Image Optimization (the account's usage ran out, 2026-12-24): `scripts/resize-images.mjs` runs before
+  `dev` and `build` and makes copies 400/800/1200/1800px wide in `public/img/<width>/` (gitignored, made on Vercel at
+  build time); `lib/image-loader.ts` is next/image's custom loader and picks the copy (the original above 1800, the
+  SVGs as they are). `deviceSizes`/`imageSizes` in `next.config.mjs` match those widths. `quality` props do nothing now.
 - **Copy:** plain, category first, buttons are verb + object. Main action → `#kontakt`, worded three ways so no anchor text repeats on a page: "Pošaljite upit" (bar), "Zakažite obilazak" (heroes), "Zatražite ponudu" (the CTA band, the footer close). Footer links are worded apart from the nav's (`footerName`).
   Real contacts from the client: 069/164-2093, 063/24-34-62, info@bajica.rs, Smederevo.
 
