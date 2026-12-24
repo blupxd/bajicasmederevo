@@ -153,11 +153,13 @@ const Navbar = ({ base = "", page, action = "#kontakt", heroLogo }: Props) => {
                             onMouseEnter={() => setPreview(i)}
                             onFocus={() => setPreview(i)}
                           >
-                            <span className="font-serif text-[clamp(26px,2.3vw,34px)] font-semibold leading-[1.1] transition-colors group-hover:text-green-500 group-focus-visible:text-green-500">
-                              {s.name}
+                            <span className="grid gap-1.5">
+                              <span className="font-serif text-[clamp(24px,2.1vw,31px)] font-semibold leading-[1.15] transition-colors group-hover:text-green-500 group-focus-visible:text-green-500">
+                                {s.title}
+                              </span>
+                              <span className="text-small text-stone-50/75">{s.short}</span>
                             </span>
-                            <span className="ml-auto max-w-[30ch] text-right text-small text-stone-50/75">{s.short}</span>
-                            <Arrow size={20} />
+                            <span className="ml-auto flex-none"><Arrow size={20} /></span>
                           </a>
                         </li>
                       ))}
@@ -171,7 +173,7 @@ const Navbar = ({ base = "", page, action = "#kontakt", heroLogo }: Props) => {
                     {services.map((s, i) => (
                       <Photo
                         key={s.slug}
-                        photo={s.cardPhoto}
+                        photo={s.navPhoto ?? s.cardPhoto}
                         sizes="(min-width: 1024px) 40vw, 1px"
                         className={`transition-opacity duration-300 ease-out motion-reduce:transition-none ${i === preview ? "opacity-100" : "opacity-0"}`}
                       />
@@ -274,10 +276,10 @@ const Navbar = ({ base = "", page, action = "#kontakt", heroLogo }: Props) => {
                               onClick={close}
                             >
                               <span className="relative size-14 flex-none overflow-hidden bg-charcoal-700">
-                                <Photo photo={s.cardPhoto} sizes="112px" className={zoom} />
+                                <Photo photo={s.navPhoto ?? s.cardPhoto} sizes="112px" className={zoom} />
                               </span>
                               <span className="grid">
-                                <span className="font-medium">{s.name}</span>
+                                <span className="font-medium">{s.title}</span>
                                 <span className="text-small text-stone-300">{s.short}</span>
                               </span>
                             </a>

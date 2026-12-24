@@ -166,7 +166,7 @@ export const galleryGroups: { folder: string; title: string; service: string }[]
   },
   {
     folder: "Građevinski Radovi za Industrijske i Poslovne Prostore",
-    title: "Građevinski radovi za industrijske i poslovne prostore",
+    title: "Građevinski radovi za industrijske, poslovne i stambene prostore",
     service: "gradjevinski-radovi",
   },
   {

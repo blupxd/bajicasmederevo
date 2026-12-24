@@ -32,7 +32,7 @@ const resize = async (file) => {
     const dest = path.join(OUT, String(w), rel);
     if (await fresh(file, dest)) continue;
     await fs.mkdir(path.dirname(dest), { recursive: true });
-    await sharp(file).rotate().resize({ width: w, height: w, fit: "inside", withoutEnlargement: true }).webp({ quality: 80 }).toFile(dest);
+    await sharp(file).rotate().resize({ width: w, withoutEnlargement: true }).webp({ quality: 80 }).toFile(dest);
     made++;
   }
   return made;

@@ -52,7 +52,9 @@ The audience includes older people: plain words, large type, underlined links, p
     the rule, the opening line beside the two actions, then one wide photograph.
   - `components/HeroPhoto.tsx` (client) is the frame: a charcoal cover lifts off on load (`animate-curtain` /
     `animate-settle`), a charcoal notch in the lower left names the job; with `more` (the floors' `heroMore`)
-    it turns through several photographs every 6 s. `components/Rotator.tsx` does the same for a card
+    it turns through several photographs every 6 s. The wide frame (about 2.6:1 from 1024) takes only landscape
+    photographs of 3000px+: an upright one shows a strip of floor, a 750px catalogue picture comes out blurred
+    (the client saw both on the floors' page, 2026-12-24; its hero now turns 08, 07, 06). `components/Rotator.tsx` does the same for a card
     (`cardMore`): the client asked for the floors' card and big photograph to rotate.
 - **Photos:** all WebP in `public/gallery` (converted from the JPGs in git history; long edge ≤ 3200px).
   Outside the gallery: `public/assets/hero-kula-9.webp` (the gallery's Kula 9 "SAJT 3" cut above the site fence).
@@ -79,7 +81,11 @@ The audience includes older people: plain words, large type, underlined links, p
 - `constants/services.ts`: the three services in the client's order (restoration first) and words: Opis usluge,
   Šta obuhvata, Oblasti primene, meta title/description, FAQ, photographs, gallery folder. Also `servicesHub`
   (the general text of /usluge). Slugs: `restauracija-kulturnog-nasledja`, `gradjevinski-radovi`,
-  `epoksidni-i-mikrocementni-podovi`; the four older slugs redirect (`next.config.mjs`).
+  `epoksidni-i-mikrocementni-podovi`; the four older slugs redirect (`next.config.mjs`). The construction service's
+  title is "Građevinski radovi za industrijske, poslovne i stambene prostore" (the client added "stambene",
+  2026-12-24; `name` stays "Građevinski radovi" for the path line and the contact heading); the nav shows `title`, with
+  `short` under it, and `navPhoto` (the kneeling man in the Bajica vest, Smurfit Westrock 05) in place of `cardPhoto`.
+  The gallery folder on disk keeps its old name (paths).
 - `constants/references.ts`: the client's reference list (73 names, his order, only spelling fixed), plus the
   gallery's project titles and order (`projectTitle`, `projectRank`).
 - `app/page.tsx`, in the client's order (2026-12-21): Navbar, Hero, About (grey band, the old site's text and

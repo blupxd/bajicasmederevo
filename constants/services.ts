@@ -24,6 +24,7 @@ export type Service = {
   heroMore?: { photo: Photo; caption: Caption }[]; // further hero photographs: the hero turns through them
   aboutPhoto: Photo;
   cardPhoto: Photo; // the folder card: home, hub, nav panel, "other services"
+  navPhoto?: Photo; // in the nav panel and phone sheet in place of the card photograph
   cardMore?: Photo[]; // further card photographs: the card turns through them
   faq: { q: string; a: string }[];
 };
@@ -116,10 +117,10 @@ export const services: Service[] = [
   {
     slug: "gradjevinski-radovi",
     name: "Građevinski radovi",
-    short: "Industrijski, poslovni i stambeni prostori",
-    footerName: "Radovi za industriju i poslovne prostore",
-    title: "Građevinski radovi za industrijske i poslovne prostore",
-    metaTitle: "Građevinski radovi za industriju i poslovne prostore | Bajica",
+    short: "Izgradnja, sanacija, adaptacija i renoviranje",
+    footerName: "Radovi za industriju, poslovne i stambene prostore",
+    title: "Građevinski radovi za industrijske, poslovne i stambene prostore",
+    metaTitle: "Građevinski radovi: industrija, poslovni i stambeni prostori",
     metaDescription:
       "Izgradnja, sanacija, adaptacija i renoviranje industrijskih, poslovnih i stambenih prostora. Radimo fazno, bez dugog zastoja.",
     keywords: [
@@ -193,6 +194,11 @@ export const services: Service[] = [
       src: `${G}/Bio Fil - sanacija teraco poda/IMG_5785.webp`,
       alt: "Majstori bruse pod u proizvodnoj hali Bio Fila",
       pos: "50% 60%",
+    },
+    navPhoto: {
+      src: `${G}/Smurfit Westrock - radovi na sanaciji kotla/05-radovi-u-pumpnoj-stanici.webp`,
+      alt: "Majstor Bajice u zaštitnom prsluku i šlemu radi kod pumpe u postrojenju",
+      pos: "50% 72%",
     },
     faq: [
       {
@@ -278,29 +284,23 @@ export const services: Service[] = [
     gallery: "Epoksidni i mikrocementni podovi",
     galleryLead:
       "Dekorativni i industrijski epoksidni podovi i mikrocement: priprema podloge, nanošenje slojeva i završen pod.",
+    // the wide frame takes only landscape photographs of 3200px: the upright ones showed a strip of floor in it
+    // and the 750px catalogue pictures came out blurred (2026-12-24)
     hero: {
-      src: `${EP}/01-dekorativni-epoksidni-pod.webp`,
-      alt: "Dekorativni epoxy pod visokog sjaja",
-      pos: "50% 72%",
+      src: `${EP}/08-zavrsen-pod.webp`,
+      alt: "Završen svetlosivi epoxy pod u prostoriji sa belim zidovima",
+      pos: "50% 60%",
     },
-    heroCaption: { name: "Dekorativni epoxy pod" },
+    heroCaption: { name: "Industrijski epoxy pod" },
     // the client asked for the floors' big photograph and card to turn through several
     heroMore: [
       {
-        photo: { src: `${EP}/12-zavrsen-epoxy-pod-hala.webp`, alt: "Završen sjajni epoxy pod u novoj hali", pos: "50% 70%" },
-        caption: { name: "Industrijski epoxy pod" },
+        photo: { src: `${EP}/07-osnovni-premaz.webp`, alt: "Majstor valjkom nanosi osnovni premaz na betonski pod", pos: "50% 55%" },
+        caption: { name: "Nanošenje osnovnog premaza" },
       },
       {
-        photo: { src: `${EP}/02-dekorativni-pod-salon.webp`, alt: "Dekorativni epoxy pod u salonu", pos: "50% 60%" },
-        caption: { name: "Dekorativni epoxy pod" },
-      },
-      {
-        photo: { src: `${EP}/04-pod-proizvodna-hala.webp`, alt: "Svetlosivi industrijski epoxy pod u proizvodnoj hali", pos: "50% 60%" },
-        caption: { name: "Industrijski epoxy pod" },
-      },
-      {
-        photo: { src: `${EP}/16-pod-hangar.webp`, alt: "Sjajan industrijski epoxy pod u hangaru", pos: "50% 55%" },
-        caption: { name: "Industrijski epoxy pod" },
+        photo: { src: `${EP}/06-priprema-podloge.webp`, alt: "Majstori pripremaju betonsku podlogu za epoxy pod", pos: "50% 60%" },
+        caption: { name: "Priprema podloge" },
       },
     ],
     aboutPhoto: {

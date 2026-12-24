@@ -115,7 +115,7 @@ const ServicePage = async ({ params }: Params) => {
                 <li aria-current="page" className="text-stone-50">{s.name}</li>
               </ol>
             </nav>
-            <h1 id="usluga-h" className="max-w-[18ch] text-balance text-[clamp(30px,8vw,52px)] uppercase lg:text-[clamp(50px,5vw,76px)]">
+            <h1 id="usluga-h" className="max-w-[24ch] text-balance text-[clamp(30px,8vw,52px)] uppercase lg:text-[clamp(50px,5vw,76px)]">
               <RevealText text={s.title} onLoad stagger={0.06} />
             </h1>
             <p className="mt-3 text-lead text-green-500 lg:mt-4">{s.short}</p>

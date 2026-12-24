@@ -13,7 +13,7 @@ import { RevealText } from "@/components/Reveal";
 
 const title = "Usluge: restauracija, građevinski radovi, podovi | Bajica";
 const description =
-  "Restauracija kulturnog nasleđa, građevinski radovi za industrijske i poslovne prostore, epoksidni i mikrocementni podovi. Smederevo.";
+  "Restauracija kulturnog nasleđa, građevinski radovi za industrijske, poslovne i stambene prostore, epoksidni i mikrocementni podovi.";
 
 export const metadata: Metadata = {
   title: { absolute: title },
